@@ -2,6 +2,9 @@
 
 This is a sanitised snapshot of the QUT team's .NET 8 application. The [public walkthrough](../demo/) runs separately. Use this project to inspect the Razor handlers, freight rules, SQL Server repositories and tests.
 
+> [!NOTE]
+> The data shown is provided for demo purposes only and does not come from a production database.
+
 ## Run locally
 
 Use the .NET 8 SDK, Docker with Compose, Python 3 and Bash with OpenSSL. Start with a fresh local database. SQL Server uses port 1433. The container uses the SQL Server Developer image and accepts its licence on startup.
@@ -26,7 +29,7 @@ dotnet ef database update --project InterportCargo.csproj
 dotnet run --project InterportCargo.csproj --launch-profile http
 ```
 
-Open [FleetPro locally](http://localhost:5092/). Register a customer with a fictional email and submit a quotation request. The seeded customers have random passwords and exist only to populate staff views.
+Open [FleetPro locally](http://localhost:5092/). Register a customer with an email such as customer@example.com and submit a quotation request. The seeded customers have random passwords and exist only to populate staff views.
 
 ## Try staff review
 
@@ -45,7 +48,7 @@ Choose staff login. The original HR client calls [the local employee endpoint](h
 | jamie@example.com | `44_jamie@example.com` |
 | riley@example.com | `45_riley@example.com` |
 
-The [employee fixture](fixtures/api/employees) contains only fictional records. Review the request, prepare a quotation and return to the customer account to see the result.
+The [employee fixture](fixtures/api/employees) provides four staff accounts for the demo. Review the request, prepare a quotation and return to the customer account to see the result.
 
 Stop both local servers with Ctrl+C. Run `docker compose down` in `src` to stop SQL Server while keeping its data.
 
@@ -53,4 +56,4 @@ Stop both local servers with Ctrl+C. Run `docker compose down` in `src` to stop 
 
 Use this configuration on localhost with sample data only. Development mode uses a predictable staff key and local SQL administrator access. The production generator expects a separate 32-byte Base64 key supplied through `Security__EmployeeKeySecret` and an authorised HR endpoint through `External__HRSystemHost`. No company service or credential is included. This is a code sample and has not been certified for production.
 
-The portfolio version replaces configuration values and seed contacts, adds a local employee fixture and session cache, and retains the original HR API logic. Use only the dummy keys above as the original service includes invalid keys in exception messages. The [case study](../README.md) describes the team's work and individual contributions.
+The portfolio version replaces configuration values and seed contacts, adds a local employee fixture and session cache, and retains the original HR API logic. Use only the demo keys above as the original service includes invalid keys in exception messages. The [case study](../README.md) describes the team's work and individual contributions.

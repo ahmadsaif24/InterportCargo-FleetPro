@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FleetPro | Freight quotations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142e40;font:15px/1.5 system-ui,sans-serif}
+header{background:#102c3d;color:white}nav,main{width:min(1120px,92%);margin:auto}nav,.row,.actions,.logo,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{min-height:80px;padding:14px 0}.logo{font-weight:760;letter-spacing:-1px;font-size:25px}.logo span{font-size:11px;letter-spacing:1px;color:#81e0cf;border:1px solid #47777b;border-radius:5px;padding:4px 8px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #cdd9de;border-radius:8px;padding:10px 16px;font-weight:600}button:hover{box-shadow:inset 0 0 0 2px #13aa96}button.primary{background:#087568;color:white;border-color:#087568}button.link{color:#006f64;padding:7px 11px}button.danger{color:#a43e43}
+.tabs{background:#203f51;border-radius:10px;padding:4px;gap:4px}.tabs button,nav>button{background:none;border:0;font-size:14px;padding:8px 16px}.tabs [aria-pressed=true]{background:#a3f1dd;color:#10382f}nav>button{color:#d0dee6}
+main{padding:29px 0}h1,h2,p{margin:0}h1{letter-spacing:-1.35px;font-size:clamp(27px,4vw,36px)}h2{font-size:19px;letter-spacing:-.4px}p,small{color:#526a79}small{font-size:13px}.hint{margin:18px 0 24px;background:#e0efef;color:#235253;padding:14px 20px;border-left:4px solid #16887c;border-radius:6px;line-height:1.6}
+.stats,.formgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.box,.stat{background:white;border:1px solid #dbe4e9;border-radius:13px;box-shadow:0 3px 5px #102c3d04}.stat{padding:16px 22px}.stat b{font-size:30px;display:block;letter-spacing:-1px}.stat small{font-weight:600}.box{overflow:hidden}.pad{padding:22px 26px}
+select,input{padding:10px 12px;max-width:100%;border-radius:7px;border:1px solid #c9d6dd;background:white}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;background:#f5f8fa;color:#536c7e}th,td{padding:15px 20px;border-top:1px solid #e6ecef}td small{display:block;margin-top:3px}.tag{font-size:12px;border-radius:30px;padding:5px 11px;background:#edf1f5;white-space:nowrap;font-weight:600}.Pending{color:#865000;background:#fff0ce}.Sent{color:#265caa;background:#e4efff}.Accepted{color:#046b58;background:#d7f5e9}.Rejected{color:#9f353a;background:#fae6e7}.route{font-weight:620}.route span{color:#098676;margin:0 7px}
+footer{margin:21px auto;text-align:center;color:#617482;font-size:13px}a{color:#09685d}
+.formgrid{grid-template-columns:1fr 1fr;gap:20px}label{font-weight:600;font-size:14px;display:block}label input,label select{display:block;width:100%;margin-top:6px;font-weight:400;font-size:16px}.actions{justify-content:flex-end;padding-top:20px;border-top:1px solid #e1e9ed;margin-top:24px}.detail{max-width:790px;margin:auto}.detail .box{margin-top:16px}.detail small{display:block;margin-top:6px}.summary{margin:15px 0;background:#f1f7f7;border-radius:10px;padding:18px}.total{font-size:26px;font-weight:700;color:#006e60}.back{margin-bottom:16px}.note{color:#216456;font-weight:600;margin-bottom:12px}
+@media(max-width:760px){nav{gap:6px}.logo{width:100%}.tabs button,nav>button{padding:8px 10px}.stats{gap:6px}.stat{padding:10px}.stat small{font-size:11px}.stat b{font-size:24px}.formgrid{grid-template-columns:1fr}.pad{padding:16px}thead{display:none}table,tbody{display:block}tr{border-top:1px solid #e0e8ed;display:grid;grid-template-columns:1fr auto;padding:12px;align-items:center}td{border:none;padding:5px;overflow-wrap:anywhere}td:nth-child(2){grid-area:2/1/3/3}td:nth-child(4){grid-area:1/2;text-align:right}td:last-child{text-align:right}.row select{width:100%}.actions button{flex:1}}
+</style>
+<header><nav>
+<div class="logo"><svg width="36" height="34" viewBox="0 0 36 34" fill="#86ebd1" aria-hidden="true"><path d="M0 4h36l-5 7H0zm5 10h23l-5 7H5zm5 10h10l-5 7h-5z"/></svg>FleetPro <span>DEMO</span></div>
+<div class="tabs"><button id="customer" onclick="switchRole('customer')">Customer</button><button id="staff" onclick="switchRole('staff')">Staff</button></div>
+<button onclick="resetDemo()">↻ Reset demo</button>
+</nav></header>
+<main><div id="app"></div>
+<footer>Independent portfolio demo · Fictional shipments and prices · Data stays in this tab<br>
+<a href="https://github.com/ahmadsaif24/InterportCargo-FleetPro">Read the case study ↗</a></footer></main>
+<script>
+const app=document.getElementById('app'),key='fleetpro.demo.v1'
+const seed=[
+ {id:104,from:'Brisbane',to:'Toowoomba',cargo:'Machine parts',count:2,service:'Unpacking',status:'Pending'},
+ {id:103,from:'Gold Coast',to:'Brisbane',cargo:'Office furniture',count:1,service:'Packing',status:'Sent',price:780},
+ {id:102,from:'Brisbane',to:'Sunshine Coast',cargo:'Paper supplies',count:3,service:'Transport only',status:'Accepted',price:1260},
+ {id:101,from:'Ipswich',to:'Gold Coast',cargo:'Garden tools',count:1,service:'Transport only',status:'Draft'}]
+let items=JSON.parse(sessionStorage.getItem(key)||'null')||structuredClone(seed)
+let staff=false,filter='All'
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const money=v=>new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(v)
+const get=id=>items.find(r=>r.id===id)
+const route=r=>'<div class="route">'+esc(r.from)+'<span>→</span>'+esc(r.to)+'</div>'
+const tag=r=>'<span class="tag '+r.status+'">'+({Pending:'Pending review',Sent:'Quote sent'}[r.status]||r.status)+'</span>'
+function switchRole(role){
+ staff=role==='staff'
+ for(const id of ['staff','customer'])document.getElementById(id).setAttribute('aria-pressed',String(role===id))
+ filter='All';dashboard()
+}
+function resetDemo(){sessionStorage.removeItem(key); items=structuredClone(seed);switchRole('customer')}
+function save(msg){sessionStorage.setItem(key,JSON.stringify(items));filter='All';dashboard(msg)}
+function dashboard(msg=''){
+ const all=items.filter(r=>!staff||r.status!=='Draft')
+ const rows=all.filter(r=>filter==='All'||r.status===filter)
+ const count=s=>all.filter(r=>r.status===s).length
+ app.innerHTML=(msg?'<div class="note" role="status">'+esc(msg)+'</div>':'')+
+ '<div class="row"><div><h1>'+(staff?'Quotation desk':'My freight requests')+'</h1><p>'+(staff?'Review shipments and send customers a price.':'Harbour Supply Co. · Customer workspace')+'</p></div>'+
+ (staff?'':'<button class="primary" onclick="edit()">＋ New request</button>')+'</div>'+
+ '<div class="hint">'+(staff?'<b>Try it</b>　Prepare a quote for a pending shipment. Switch to Customer to review the price.':'<b>Try it</b>　Submit a request, switch to Staff to send a quote, then return here to accept or reject it.')+'</div>'+
+ '<div class="stats">'+[['Pending review',count('Pending')],[staff?'Quotes sent':'Awaiting your decision',count('Sent')],['Accepted',count('Accepted')]].map(([k,n])=>'<div class="stat"><small>'+k+'</small><b>'+n+'</b></div>').join('')+'</div>'+
+ '<section class="box"><div class="row pad"><h2>Quotation requests</h2><select aria-label="Filter by status" onchange="filter=this.value;dashboard()">'+['All','Pending','Sent','Accepted','Rejected','Draft'].filter(x=>!staff||x!=='Draft').map(x=>'<option value="'+x+'" '+(filter===x?'selected':'')+'>'+({All:'All statuses',Pending:'Pending review',Sent:'Quote sent'}[x]||x)+'</option>').join('')+'</select></div>'+
+ '<table><thead><tr><th>Reference</th><th>Route & cargo</th><th>Quote (AUD)</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
+ rows.map(r=>'<tr><td>FP-'+r.id+'</td><td>'+route(r)+'<small>'+r.count+' × '+esc(r.cargo)+'</small></td><td>'+(r.price?money(r.price):'—')+'</td><td>'+tag(r)+'</td><td><button class="link" onclick="openItem('+r.id+')">'+(r.status==='Draft'?'Resume':staff&&r.status==='Pending'?'Prepare quote':!staff&&r.status==='Sent'?'Review quote':'View')+' ↗</button></td></tr>').join('')+'</tbody></table>'+(!rows.length?'<p class="pad">No requests match this status.</p>':'')+'</section>'
+}
+function frame(title,body){
+ app.innerHTML='<div class="detail"><button class="back" onclick="dashboard()">← All requests</button><h1>'+title+'</h1><div class="box pad">'+body+'</div></div>';window.scrollTo(0,0)
+}
+function edit(id){
+ const r=get(id)||{count:1}
+ if(staff||id&&r.status!=='Draft')return
+ const field=(label,k,hint)=>'<label>'+label+'<input name="'+k+'" maxlength="65" required pattern=".*\\S.*" value="'+esc(r[k])+'" placeholder="'+hint+'"></label>'
+ frame(id?'Resume FP-'+id:'New quotation request','<form id="request"><p>Use fictional details only. This demo never sends a shipment to a carrier.</p><div class="formgrid">'+field('Pickup location','from','Brisbane')+field('Delivery location','to','Toowoomba')+field('Cargo description','cargo','Machine parts')+'<label>Containers<input name="count" type="number" min="1" max="99" required value="'+r.count+'"></label><label>Service<select name="service">'+['Transport only','Packing','Unpacking','Packing and unpacking'].map(x=>'<option '+(r.service===x?'selected':'')+'>'+x+'</option>').join('')+'</select></label></div><div class="actions"><button type="submit" value="Draft">Save draft</button><button class="primary" value="Pending">Submit request</button></div></form>')
+ document.getElementById('request').onsubmit=e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(e.target))
+  if(data.from.trim().toLowerCase()===data.to.trim().toLowerCase())return alert('Choose a different delivery location.')
+  if(!id){r.id=items[0].id+1;items.unshift(r)}
+  Object.assign(r,data,{status:e.submitter.value})
+  save('FP-'+r.id+(r.status==='Draft'?' saved as a draft.':' submitted. Switch to Staff to prepare a quotation.'))
+ }
+}
+function openItem(id){
+ const r=get(id)
+ if(r.status==='Draft')return edit(id)
+ const prepare=staff&&r.status==='Pending',review=!staff&&r.status==='Sent'
+ frame(prepare?'Prepare quotation':review?'Review quotation':'Shipment details',
+ '<div class="row"><h2>FP-'+id+'</h2>'+tag(r)+'</div><div class="summary">'+route(r)+'<p>'+esc(r.cargo)+' · '+r.count+' container'+(r.count==1?'':'s')+' · '+esc(r.service)+'</p></div>'+
+ (prepare?'<form id="quote"><label>Total freight price (AUD)<input required type="number" min="0.01" max="9999999" step="0.01" name="amount" placeholder="1200.00" value="'+(r.draft||'')+'"></label><small>Enter a fictional total. Saving a draft keeps it visible only to staff.</small><div class="actions"><button value="save">Save draft</button><button value="send" class="primary">Send quote</button></div></form>':
+ r.price?'<small>Quoted total in AUD</small><div class="total">'+money(r.price)+'</div>'+(review?'<div class="actions"><button class="danger" id="reject">Reject quote</button><button class="primary" id="accept">Accept quote</button></div>':''):'<p>Waiting for staff to prepare a quotation.</p>'))
+ if(prepare)document.getElementById('quote').onsubmit=e=>{
+  e.preventDefault();r.draft=Number(e.target.elements.amount.value)
+  if(e.submitter.value==='send'){r.price=r.draft;r.status='Sent';delete r.draft;save('Quote sent. Switch to Customer to review FP-'+id+'.')}else save('Staff draft saved for FP-'+id+'.')
+ }
+ if(review)for(const [button,status] of [['accept','Accepted'],['reject','Rejected']])document.getElementById(button).onclick=()=>{r.status=status;save('FP-'+id+' · '+status)}
+}
+switchRole('customer')
+if(location.hash==='#prepare'){switchRole('staff');openItem(104)}
+if(location.hash==='#review')openItem(103)
+</script></html>

@@ -393,6 +393,7 @@ small{line-height:1.4}.panel-tools{flex-wrap:wrap}.panel-heading{flex-wrap:wrap}
 @media(max-width:900px){.overview-table{min-width:470px}.overview-table-wrap{overflow:auto}.quotation-detail-grid,.prepare-quotation-grid,.request-form-two-column{display:flex;flex-direction:column;gap:15px}.quotation-requests-table{min-width:540px}.demo strong{width:100%}.quotation-tabs{gap:4px}}
 @media(max-width:620px){aside.sidebar{min-height:0}.logout{display:none}.logo{margin:0 auto 10px}.main-area{width:100%}.side-nav{display:flex;flex-direction:row;justify-content:center}.side-nav a{min-width:0;flex:1}.overview-header{flex-wrap:wrap}.panel-tools{display:flex}.staff-dashboard-header h1{font-size:25px}}
 @media print{.demo,.sidebar,.panel-tools,button{display:none!important}.main-area{padding:0}}
+.charges-total b{margin-left:12px}.review-decision-panel textarea{display:block;width:100%;padding:12px;border:1px solid #cbd2db;border-radius:6px;font:inherit;margin-top:8px}.review-decision-panel label{font-size:14px;color:#123460;font-weight:bold}.review-decision-panel .quotation-request-actions{margin-top:12px}.staff-dashboard-page .quotation-tab{white-space:normal}.overview-panel .table-view-button{min-width:62px}.dashboard-status.pending-approval{background:#fff1d6;color:#825319}
 </style></head>
 <body><div class="app-shell"><aside class="sidebar"><a class="logo" href="#dashboard"><span>INTERPORT</span></a><nav class="side-nav"></nav><a href="#exit" class="logout"><div class="logout-circle"></div>Logout</a></aside>
 <main class="main-area"><div class="demo"><strong>FleetPro demo · Fictional data only</strong><button id="customer" onclick="role(false)">Customer</button><button id="staff" onclick="role(true)">Staff</button><button onclick="reset()">Reset demo</button></div><div id="message" role="status"></div><section class="page-content" id="app"></section></main></div>
@@ -437,7 +438,7 @@ const deliveries=[['DL-082','Lytton','18 Jun 2026','In progress'],['DL-081','Bri
 const find=id=>db.rows.find(r=>r.id===Number(id))
 const save=()=>sessionStorage.setItem(key,JSON.stringify(db))
 function go(to){if(location.hash==='#'+to)render();else location.hash=to}
-function update(msg,to){db.events.unshift(msg);save();go(to)}
+function update(msg,to){db.events.unshift(msg);save();go(to);setTimeout(()=>{$('#message').textContent=msg;$('#message').className='notice'},60)}
 function role(staff){db.staff=staff;save();go('dashboard')}
 function reset(){db=seed();role(false)}
 function activity(){return db.events.map((m,i)=>'<div class="activity-item"><span class="activity-dot"></span><div><p>'+e(m)+'</p><small>'+(i===0?'Latest update':'Earlier')+'</small></div></div>').join('')}
@@ -554,13 +555,14 @@ function review(r){
 function render(){
  window.scrollTo(0,0)
  let [page,id]=location.hash.slice(1).split('/')
+ if(page==='staff'){db.staff=true;page='dashboard'}
  if(!id&&page==='prepare'){db.staff=true;id=101}
  if(!id&&page==='review'){db.staff=false;id=103}
  const r=find(id)
  $('#customer').setAttribute('aria-pressed',String(!db.staff));$('#staff').setAttribute('aria-pressed',String(db.staff))
  const current=['quotes','prepare','review'].includes(page)?'quotes':page==='activity'?'activity':'dashboard'
  $('.side-nav').innerHTML=Object.entries({dashboard:'Dashboard',quotes:'Quotations',activity:'Notifications'}).map(([k,v])=>link('<span class="material-symbols-outlined nav-icon">'+icon(v,24)+'</span><span>'+v+'</span>',k,k===current?'active':'')).join('')
- $('#message').textContent=''
+ $('#message').textContent='';$('#message').className=''
  if(page==='exit'){app.innerHTML=title('Choose a demo portal','FleetPro')+actions('<button class="btn-primary" onclick="role(false)">Customer</button><button class="btn-secondary" onclick="role(true)">Staff</button>');return}
  if(page==='activity'){app.innerHTML=title('Notifications')+panel('Activity','<div class="activity-list">'+activity()+'</div>');return}
  if(page==='quotes'||page==='requests'&&!db.staff){register(page==='quotes');if(id==='filter')$('#filter').focus();return}

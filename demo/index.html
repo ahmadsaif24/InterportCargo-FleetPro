@@ -1,581 +1,74 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FleetPro | Interport Cargo · Portfolio demo</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FleetPro | Interport Cargo · Portfolio demo</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-*{box-sizing: border-box;}
-html,body{margin: 0;min-height: 100%;font-family: Arial,Helvetica,sans-serif;background: #ffffff;color: #24262d;}
-.app-shell{width: 100%;min-height: 100vh;margin: 0;display: flex;background: #ffffff;overflow: hidden;}
-.sidebar{width: 152px;flex: 0 0 152px;background: #1e1e1f;color: #ffffff;display: flex;flex-direction: column;align-items: center;padding: 18px 8px 28px;}
-.sidebar-hidden{display: none !important;}
-.logo{width: 76px;height: 42px;background: linear-gradient(#f9a533 0 14px,transparent 14px),linear-gradient(#ffffff 0 27px,#123460 27px 100%);color: #123460;font-size: 11px;font-weight: 800;font-style: italic;letter-spacing: 1.1px;display: flex;align-items: center;justify-content: center;margin: 0 0 34px;text-decoration: none;box-shadow: inset 0 -1px 0 rgba(255,255,255,.18);}
-.logo span{display: block;transform: translateY(1px);}
-.side-nav{width: 100%;display: flex;flex-direction: column;gap: 15px;align-items: center;}
-.side-nav a{width: 130px;min-height: 78px;color: #efeff1;text-decoration: none;border-radius: 8px;display: flex;flex-direction: column;justify-content: center;align-items: center;gap: 7px;transition: background-color .16s ease,color .16s ease,transform .16s ease;}
-.side-nav a:hover,.side-nav a:focus-visible{background: #2a2b31;outline: none;}
-.side-nav a.active{background: #343640;color: #ffffff;}
-.side-nav a:active{transform: translateY(1px);}
-.side-nav a span{font-size: 12px;line-height: 1.15;}
-.side-nav a .nav-icon{font-size: 22px;line-height: 1;}
-.side-nav a .material-symbols-outlined.nav-icon{color: #e3e3e3;font-size: 24px;font-weight: normal;font-style: normal;font-variation-settings: 'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
-.logout{margin-top: auto;display: flex;flex-direction: column;align-items: center;gap: 8px;font-size: 12px;color: #f3f3f4;text-decoration: none;padding-top: 18px;width: 100%;border-top: 1px solid #2e2e31;}
-.logout:hover,.logout:focus-visible{color: #ffffff;outline: none;}
-.logout-circle{width: 30px;height: 30px;background: #f9a533;border-radius: 50%;box-shadow: 0 0 0 4px rgba(249,165,51,.08);}
-.main-area{width: 100%;min-height: 100vh;padding: 18px 48px 44px;}
-.topbar{min-height: 50px;display: flex;justify-content: space-between;align-items: center;gap: 24px;}
-.page-content{padding-top: 0;}
-@media (max-width: 900px){.app-shell{min-height: 100vh;}
-.sidebar{width: 96px;flex-basis: 96px;padding-inline: 7px;}
-.logo{width: 70px;height: 38px;font-size: 10px;margin-bottom: 28px;}
-.side-nav{gap: 10px;}
-.side-nav a{width: 82px;min-height: 60px;padding: 6px;}
-.nav-icon{font-size: 19px;}
-.side-nav a span,.logout{font-size: 11px;}
-.main-area{padding: 24px;}
-.topbar{align-items: flex-start;}
-}
-@media (max-width: 620px){.app-shell{flex-direction: column;}
-.sidebar{width: 100%;min-height: auto;flex-basis: auto;flex-direction: row;justify-content: flex-start;align-items: center;gap: 12px;overflow-x: auto;padding: 12px;}
-.logo{flex: 0 0 70px;margin: 0;}
-.side-nav{width: auto;flex: 1 0 auto;flex-direction: row;justify-content: flex-start;}
-.side-nav a{width: 76px;min-height: 54px;border-radius: 7px;}
-.logout{flex: 0 0 66px;width: 66px;margin: 0;border-top: 0;padding: 0;}
-.logout-circle{width: 24px;height: 24px;}
-.main-area{padding: 20px 16px 34px;}
-.topbar{width: 100%;}
-}
-.btn-primary,.btn-secondary{min-width: 128px;min-height: 44px;padding: 12px 22px;border-radius: 7px;display: inline-flex;align-items: center;justify-content: center;font-size: 14px;font-weight: 800;text-decoration: none;transition: transform .16s ease,box-shadow .16s ease,background-color .16s ease;}
-.btn-primary{background: #f9a533;color: #123460;box-shadow: 0 8px 18px rgba(249,165,51,.26);}
-.btn-secondary{background: #ffffff;color: #123460;}
-.btn-primary:hover,.btn-secondary:hover,.btn-primary:focus-visible,.btn-secondary:focus-visible{transform: translateY(-1px);outline: none;}
-.dashboard-page{padding: 24px 8px 60px;}
-.dashboard-header{display: flex;justify-content: space-between;align-items: flex-start;gap: 24px;margin-bottom: 28px;}
-.dashboard-header h1{margin: 0 0 10px;color: #123460;font-size: 34px;font-weight: 900;}
-.dashboard-header p{margin: 0;color: #4f5663;font-size: 15px;line-height: 1.6;}
-.dashboard-card{background: #ffffff;border: 1px solid #e4e8f0;border-radius: 16px;padding: 24px;box-shadow: 0 14px 32px rgba(18,52,96,.08);}
-.dashboard-card h2{margin: 0 0 8px;color: #123460;font-size: 24px;font-weight: 900;}
-.dashboard-muted{color: #697386;margin: 0 0 20px;}
-.dashboard-table{width: 100%;border-collapse: collapse;}
-.dashboard-table th,.dashboard-table td{padding: 14px 12px;border-bottom: 1px solid #e8ecf2;text-align: left;font-size: 14px;}
-.dashboard-table th{color: #123460;font-weight: 900;}
-.empty-table-message{color: #697386;text-align: center !important;padding: 32px 12px !important;}
-.status-badge{display: inline-block;padding: 4px 14px;border-radius: 999px;font-size: 13px;font-weight: 600;line-height: 1.4;white-space: nowrap;}
-.status-badge.status-pending{background: #e4e7ec;color: #4a5260;}
-.status-badge.status-accepted{background: #d4f4dc;color: #1f7a3e;}
-.status-badge.status-rejected{background: #fbd5d5;color: #9b2c2c;}
-.status-badge.status-draft{background: #fff3d6;color: #8a5a00;}
-.table-toolbar{display: flex;justify-content: space-between;align-items: center;gap: 16px;margin-bottom: 16px;flex-wrap: wrap;}
-.filter-form{display: flex;align-items: center;gap: 8px;}
-.filter-form label{font-size: 14px;color: #4f5663;font-weight: 600;}
-.filter-form select{padding: 6px 10px;border: 1px solid #d0d6e0;border-radius: 8px;font-size: 14px;background: #fff;}
-.pagination-footer{display: flex;justify-content: flex-end;align-items: center;gap: 12px;margin-top: 16px;font-size: 14px;color: #4f5663;}
-.pagination-footer a,.pagination-footer span.page-disabled{display: inline-flex;align-items: center;justify-content: center;width: 32px;height: 32px;border-radius: 8px;border: 1px solid #d0d6e0;color: #123460;text-decoration: none;font-weight: 700;}
-.pagination-footer span.page-disabled{color: #b4bac5;background: #f5f6f8;}
-.pagination-footer a:hover{background: #eef1f6;}
-.staff-dashboard-page{padding: 24px 8px 60px;}
-.staff-dashboard-header{margin-bottom: 30px;}
-.staff-dashboard-header h1{margin: 0;color: #f9a533;font-size: 38px;font-weight: 900;line-height: 1.1;}
-.quotation-requests-panel{width: 100%;overflow: hidden;background: #ededed;border: 1px solid #d2d2d2;border-radius: 16px;box-shadow: 0 14px 32px rgba(18,52,96,.08);}
-.quotation-requests-titlebar{min-height: 54px;padding: 18px 30px 14px;background: #d7d7d7;border-bottom: 1px solid #c6c6c6;}
-.quotation-requests-titlebar h2{margin: 0;color: #101010;font-size: 18px;font-weight: 900;line-height: 1.2;}
-.quotation-tabs{display: flex;align-items: center;gap: 0;padding: 12px 22px 10px;background: #eeeeee;border-bottom: 1px solid #d4d4d4;}
-.quotation-tab{min-height: 34px;padding: 7px 22px;border: 0;border-left: 1px solid #d0d0d0;background: transparent;color: #111111;font: inherit;font-size: 15px;font-weight: 800;cursor: pointer;}
-.quotation-tab:first-child{border-left: 0;}
-.quotation-tab.active{border-radius: 9px;background: #ffe2b4;color: #2d2417;box-shadow: inset 0 -3px 0 #f9a533;}
-.quotation-table-wrap{overflow-x: auto;}
-.quotation-tab-panel[hidden]{display: none;}
-.quotation-requests-table{width: 100%;border-collapse: collapse;}
-.quotation-requests-table thead{background: #d2d2d2;}
-.quotation-requests-table th,.quotation-requests-table td{padding: 12px 30px;text-align: left;vertical-align: middle;color: #101010;font-size: 15px;line-height: 1.2;}
-.quotation-requests-table th{height: 50px;font-weight: 900;}
-.quotation-requests-table td{height: 54px;border-bottom: 1px solid #d7d7d7;font-weight: 500;}
-.quotation-requests-table td:first-child{font-weight: 900;}
-.status-pill{display: inline-flex;align-items: center;justify-content: center;min-width: 94px;min-height: 34px;padding: 7px 16px;border-radius: 999px;background: #d2d2d2;color: #4f4f4f;font-size: 14px;font-weight: 700;white-space: nowrap;}
-.status-pill.clarification{background: #ffe2b4;color: #6f4408;}
-.status-pill.accepted{background: #d8f3dc;color: #1b6840;}
-.status-pill.rejected{background: #ff9094;color: #652020;}
-.table-action-button{min-height: 34px;display: inline-flex;align-items: center;justify-content: center;padding: 8px 16px;border: 0;border-radius: 7px;background: #f9a533;color: #123460;font: inherit;font-size: 14px;font-weight: 900;text-decoration: none;cursor: pointer;transition: background-color .16s ease,transform .16s ease;}
-.table-action-button:hover,.table-action-button:focus-visible{background: #f8b956;color: #123460;outline: none;transform: translateY(-1px);}
-.table-action-button:visited{color: #123460;}
-.customer-overview{display: flex;flex-direction: column;gap: 16px;}
-.overview-header{display: flex;justify-content: space-between;align-items: flex-start;gap: 24px;}
-.overview-header h1{margin: 0 0 10px;color: #f9a533;font-size: 34px;font-weight: 900;line-height: 1.1;}
-.overview-header p:not(.section-label){max-width: 680px;margin: 0;color: #4f5663;font-size: 15px;line-height: 1.6;}
-.overview-header .btn-primary{gap: 8px;white-space: nowrap;}
-.overview-header .material-symbols-outlined{font-size: 20px;line-height: 1;}
-.overview-metrics{display: grid;grid-template-columns: repeat(4,minmax(0,1fr));gap: 12px;}
-.metric-card{min-height: 102px;display: flex;align-items: flex-start;gap: 16px;padding: 16px;background: #ffffff;border: 1px solid #e4e8f0;border-radius: 12px;box-shadow: 0 14px 32px rgba(18,52,96,.08);}
-.metric-card > div{display: flex;min-width: 0;flex: 1;flex-direction: column;align-items: flex-start;}
-.metric-icon{position: relative;width: 38px;height: 38px;display: block;flex: 0 0 auto;border-radius: 10px;background: rgba(249,165,51,.16);color: #f9a533;font-size: 0;}
-.metric-icon::before{content: attr(data-symbol);position: absolute;top: 50%;left: 50%;font-family: "Material Symbols Outlined";font-size: 22px;font-style: normal;font-weight: normal;line-height: 1;letter-spacing: normal;text-transform: none;white-space: nowrap;direction: ltr;transform: translate(-50%,-50%);-webkit-font-feature-settings: "liga";-webkit-font-smoothing: antialiased;}
-.metric-card p{margin: 0 0 6px;color: #697386;font-size: 13px;font-weight: 800;}
-.metric-card strong{display: block;color: #123460;font-size: 24px;font-weight: 900;line-height: 1.1;}
-.metric-card > span:not(.metric-icon){display: none;}
-.metric-card-action{min-height: 32px;margin-top: 10px;padding: 7px 12px;border: 1px solid rgba(18,52,96,.14);border-radius: 7px;background: #ffffff;color: #123460;display: inline-flex;align-items: center;justify-content: center;font: inherit;font-size: 12px;font-weight: 900;text-decoration: none;cursor: pointer;transition: border-color .16s ease,background-color .16s ease,transform .16s ease;}
-.metric-card-action:hover,.metric-card-action:focus-visible{border-color: #f9a533;background: rgba(249,165,51,.12);color: #123460;outline: none;transform: translateY(-1px);}
-.metric-card-action:visited{color: #123460;}
-.overview-grid{display: grid;grid-template-columns: repeat(12,minmax(0,1fr));gap: 14px;align-items: stretch;}
-.overview-panel{background: #ffffff;border: 1px solid #e4e8f0;border-radius: 12px;overflow: hidden;box-shadow: 0 14px 32px rgba(18,52,96,.08);}
-.overview-panel-requests,.overview-panel-quotations,.overview-panel-bookings,.overview-panel-deliveries{grid-column: span 6;}
-.panel-heading{min-height: 62px;display: flex;align-items: center;justify-content: space-between;gap: 16px;padding: 13px 18px;border-bottom: 1px solid #e8ecf2;}
-.panel-heading h2{margin: 0 0 4px;color: #123460;font-size: 18px;font-weight: 900;}
-.panel-heading p{margin: 0;color: #697386;font-size: 13px;line-height: 1.4;}
-.panel-tools{display: flex;align-items: center;gap: 8px;}
-.panel-tools button,.panel-tools a{width: 34px;height: 34px;display: inline-flex;align-items: center;justify-content: center;border: 1px solid #e4e8f0;border-radius: 8px;background: #ffffff;color: #343741;text-decoration: none;cursor: pointer;}
-.panel-tools button:hover,.panel-tools button:focus-visible,.panel-tools a:hover,.panel-tools a:focus-visible{border-color: #f9a533;color: #123460;outline: none;}
-.panel-tools .material-symbols-outlined{font-size: 20px;line-height: 1;}
-.overview-table-wrap{overflow-x: auto;}
-.overview-table{width: 100%;border-collapse: collapse;}
-.aligned-action-table{table-layout: fixed;}
-.overview-col-id{width: 26%;}
-.overview-col-secondary{width: 24%;}
-.overview-col-status{width: 32%;}
-.overview-col-action{width: 18%;}
-.overview-table th,.overview-table td{min-height: 44px;padding: 11px 18px;border-bottom: 1px solid #e1e4ea;text-align: left;color: #343741;font-size: 14px;vertical-align: middle;}
-.overview-table th{color: #1f2430;font-size: 12px;font-weight: 900;white-space: nowrap;}
-.overview-table tbody tr:last-child td{border-bottom: 0;}
-.overview-table td:first-child{font-weight: 800;}
-.overview-table small{display: block;margin-top: 4px;color: #697386;font-size: 12px;}
-.overview-table.compact th,.overview-table.compact td{padding: 11px 16px;}
-.dashboard-status{display: inline-flex;align-items: center;justify-content: center;min-width: 80px;min-height: 30px;padding: 6px 12px;border-radius: 999px;background: #d2d2d2;color: #444750;font-size: 14px;font-weight: 700;white-space: nowrap;}
-.dashboard-status.sent,.dashboard-status.processing,.dashboard-status.in-progress,.dashboard-status.detail-required,.dashboard-status.details-required{background: #a7d8ff;color: #16445f;}
-.dashboard-status.accepted,.dashboard-status.confirmed,.dashboard-status.completed{background: #9be7ae;color: #1b6840;}
-.dashboard-status.rejected{background: #ff9094;color: #652020;}
-.dashboard-status.pending,.dashboard-status.request-pending,.dashboard-status.request-pending-approval,.dashboard-status.pending-approval{background: #d2d2d2;color: #444750;}
-.table-view-button{min-width: 86px;min-height: 28px;border: 0;border-radius: 7px;background: #f9a533;color: #123460;font: inherit;font-size: 12px;font-weight: 900;cursor: pointer;box-shadow: 0 6px 14px rgba(249,165,51,.22);}
-.table-view-button:hover,.table-view-button:focus-visible{background: #f8b956;outline: none;}
-.action-placeholder{color: #697386;}
-@media (max-width: 1180px){.overview-metrics{grid-template-columns: repeat(2,minmax(0,1fr));}
-.overview-grid{grid-template-columns: 1fr;}
-.overview-panel-requests,.overview-panel-quotations,.overview-panel-bookings,.overview-panel-deliveries{grid-column: 1;}
-}
-@media (max-width: 720px){.overview-header{flex-direction: column;}
-.overview-header h1{font-size: 32px;}
-.overview-header .btn-primary{width: 100%;}
-.overview-metrics{grid-template-columns: 1fr;}
-.panel-heading{align-items: flex-start;flex-direction: column;}
-.overview-table{min-width: 680px;}
-.overview-table.compact{min-width: 560px;}
-}
-.dashboard-overview-layout{grid-template-columns: repeat(12,minmax(0,1fr));}
-.dashboard-overview-layout .overview-panel-requests{grid-column: span 8;}
-.dashboard-overview-layout .overview-panel-activity{grid-column: span 4;}
-.dashboard-overview-layout .overview-panel-quotations{grid-column: span 8;}
-.dashboard-overview-layout .overview-panel-bookings{grid-column: span 4;}
-.dashboard-overview-layout .overview-panel-deliveries{grid-column: span 12;}
-.metric-card small{margin-top: 4px;color: #697386;font-size: 12px;line-height: 1.4;}
-.customer-message-list{display: grid;gap: 10px;}
-.customer-message-card{display: flex;align-items: flex-start;justify-content: space-between;gap: 16px;padding: 16px;border: 1px solid #f2c6c6;border-radius: 12px;background: #fff4f4;box-shadow: 0 14px 32px rgba(18,52,96,.06);}
-.customer-message-card strong{display: block;margin-bottom: 6px;color: #652020;font-size: 14px;font-weight: 900;}
-.customer-message-card p{margin: 0;color: #343741;font-size: 14px;line-height: 1.5;}
-.customer-message-card small{display: block;margin-top: 6px;color: #697386;font-size: 12px;font-weight: 700;}
-.staff-success-message{margin: 16px 22px 0;}
-.activity-list{padding: 14px 18px 18px;display: grid;gap: 16px;}
-.activity-item{display: flex;align-items: flex-start;gap: 12px;}
-.activity-dot{width: 10px;height: 10px;margin-top: 6px;border-radius: 999px;background: #f9a533;box-shadow: 0 0 0 4px rgba(249,165,51,.14);flex: 0 0 auto;}
-.activity-item p{margin: 0;color: #343741;font-size: 13px;font-weight: 700;line-height: 1.45;}
-.activity-item small{display: block;margin-top: 4px;color: #697386;font-size: 12px;font-weight: 700;}
-@media (max-width: 1180px){.dashboard-overview-layout .overview-panel-requests,.dashboard-overview-layout .overview-panel-activity,.dashboard-overview-layout .overview-panel-quotations,.dashboard-overview-layout .overview-panel-bookings,.dashboard-overview-layout .overview-panel-deliveries{grid-column: 1;}
-}
-.dashboard-status.not-submitted{background: #f3f4f6;color: #4b5563;}
-.quotation-requests-page .overview-header h1,.quotation-requests-header h1{color: #123460;}
-.quotation-requests-page .section-label{color: #4f5663;}
-.quotation-requests-page-panel{width: 100%;}
-.quotation-table-toolbar{padding: 22px 28px 14px;display: flex;align-items: center;justify-content: flex-start;}
-.status-filter-form{display: flex;align-items: center;gap: 12px;}
-.status-filter-form label{color: #123460;font-size: 14px;font-weight: 900;}
-.status-filter-form select{min-width: 150px;min-height: 38px;padding: 7px 12px;border: 1px solid #d8dee8;border-radius: 8px;background: #ffffff;color: #111827;font-size: 14px;font-weight: 500;}
-.status-filter-form select:focus{border-color: #f9a533;outline: none;box-shadow: 0 0 0 3px rgba(249,165,51,.18);}
-.quotation-requests-page .clean-dashboard-table th{color: #123460;font-size: 14px;font-weight: 900;background: #ffffff;}
-.quotation-requests-page .clean-dashboard-table td{color: #1f2937;font-size: 14px;}
-.quotation-requests-page .quotation-requests-table{min-width: 680px;}
-.quotation-requests-page .quotation-requests-table th,.quotation-requests-page .quotation-requests-table td{white-space: nowrap;}
-.quotation-requests-page .quotation-requests-table th:nth-child(1),.quotation-requests-page .quotation-requests-table td:nth-child(1){width: 28%;}
-.quotation-requests-page .quotation-requests-table th:nth-child(2),.quotation-requests-page .quotation-requests-table td:nth-child(2){width: 22%;}
-.quotation-requests-page .quotation-requests-table th:nth-child(3),.quotation-requests-page .quotation-requests-table td:nth-child(3){width: 32%;}
-.quotation-requests-page .quotation-requests-table th:nth-child(4),.quotation-requests-page .quotation-requests-table td:nth-child(4){width: 18%;text-align: center;}
-.quotation-requests-page .dashboard-status.not-submitted{background: #f3f4f6;color: #4b5563;}
-.quotation-requests-page .dashboard-status.pending,.quotation-requests-page .dashboard-status.request-pending-approval,.quotation-requests-page .dashboard-status.pending-approval{background: #d2d2d2;color: #444750;}
-.quotation-requests-page .dashboard-status.accepted{background: #9be7ae;color: #1b6840;}
-.quotation-requests-page .dashboard-status.rejected{background: #ff9094;color: #652020;}
-.table-icon-action{width: 34px;height: 34px;display: inline-flex;align-items: center;justify-content: center;border: 1px solid #e4e8f0;border-radius: 8px;background: #ffffff;color: #123460;text-decoration: none;transition: border-color .16s ease,background-color .16s ease,transform .16s ease;}
-.table-icon-action:hover,.table-icon-action:focus-visible{border-color: #f9a533;background: rgba(249,165,51,.12);color: #123460;outline: none;transform: translateY(-1px);}
-.table-icon-action .material-symbols-outlined{font-size: 20px;line-height: 1;}
-.quotations-style-pagination{padding: 16px 28px 22px;display: flex;align-items: center;justify-content: flex-end;gap: 12px;color: #4f5663;font-size: 14px;}
-.quotations-style-pagination a,.quotations-style-pagination .pagination-disabled{width: 38px;height: 38px;border: 1px solid #d8dee8;border-radius: 10px;background: #ffffff;color: #4f5663;display: inline-flex;align-items: center;justify-content: center;text-decoration: none;}
-.quotations-style-pagination a:hover,.quotations-style-pagination a:focus-visible{border-color: #f9a533;color: #123460;outline: none;}
-.quotations-style-pagination .pagination-disabled{opacity: .45;cursor: not-allowed;}
-.quotations-style-pagination .material-symbols-outlined{font-size: 20px;}
-.new-quotation-request-page h1{color: #123460;}
-.quotation-request-form{max-width: 1080px;}
-.request-form-panel{overflow: hidden;border: 1px solid #d8d8d8;border-radius: 14px;background: #f4f4f4;box-shadow: 0 12px 26px rgba(18,52,96,.06);}
-.request-form-section-title{padding: 10px 16px;background: #d7d7d7;border-bottom: 1px solid #c9c9c9;}
-.request-form-section-title h2{margin: 0;color: #101010;font-size: 14px;font-weight: 900;}
-.request-form-grid{display: grid;gap: 0;}
-.request-form-grid-four{grid-template-columns: repeat(4,minmax(0,1fr));}
-.request-form-two-column{display: grid;grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);gap: 14px;margin-top: 14px;}
-.request-form-stack{display: grid;gap: 14px;padding: 14px;}
-.request-form-field{display: flex;flex-direction: column;gap: 7px;padding: 12px;}
-.request-form-field label,.request-checkbox-group p{margin: 0;color: #101010;font-size: 13px;font-weight: 900;}
-.request-form-field input,.request-form-field textarea{width: 100%;min-height: 38px;border: 1px solid #d8dee8;border-radius: 8px;background: #ffffff;color: #123460;font: inherit;font-size: 14px;padding: 9px 11px;}
-.request-form-field textarea{min-height: 78px;resize: vertical;}
-.request-form-field input[readonly],.request-form-field textarea[readonly],.request-form-field input:disabled,.request-form-field textarea:disabled{background: #f7f7f7;color: #697386;cursor: not-allowed;}
-.request-form-field input:focus,.request-form-field textarea:focus{border-color: #f9a533;outline: none;box-shadow: 0 0 0 3px rgba(249,165,51,.18);}
-.request-checkbox-group{display: flex;flex-wrap: wrap;gap: 10px 18px;padding: 12px;border-top: 1px solid #d7d7d7;}
-.request-checkbox-group p{width: 100%;}
-.request-checkbox-group label{display: inline-flex;align-items: center;gap: 7px;color: #343741;font-size: 13px;font-weight: 700;}
-.request-checkbox-group input{accent-color: #f9a533;}
-.quotation-request-actions{display: flex;justify-content: flex-end;gap: 10px;margin-top: 16px;}
-.staff-review-page .dashboard-status{margin-top: 6px;}
-.review-decision-panel{margin-top: 14px;}
-.review-decision-panel textarea{min-height: 112px;}
-.quotation-request-message{max-width: 1080px;margin-bottom: 14px;}
-@media (max-width: 980px){.request-form-grid-four,.request-form-two-column{grid-template-columns: 1fr;}
-}
-.prepare-quotation-page{padding-bottom: 40px;}
-.prepare-quotation-success{margin-top: -8px;margin-bottom: 14px;}
-.prepare-quotation-form{max-width: 1180px;}
-.prepare-quotation-header{display: flex;align-items: flex-end;justify-content: space-between;gap: 16px;margin-bottom: 18px;flex-wrap: wrap;}
-.prepare-quotation-header h1{color: #f9a533;margin: 0;font-size: 28px;}
-.prepare-quotation-number{margin: 4px 0 0;color: #123460;font-weight: 700;font-size: 16px;}
-.prepare-quotation-actions{display: flex;gap: 8px;}
-.prepare-quotation-actions-footer{justify-content: flex-end;margin-top: 18px;}
-.prepare-quotation-validation:empty{display: none;}
-.prepare-quotation-validation{margin-bottom: 10px;}
-.prepare-quotation-grid{display: grid;grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);grid-template-areas: "job lineitems" "additional discounts" "additional totals";gap: 14px;}
-.prepare-quotation-job-details{grid-area: job;}
-.prepare-quotation-line-items{grid-area: lineitems;}
-.prepare-quotation-additional-charges{grid-area: additional;}
-.prepare-quotation-discounts{grid-area: discounts;overflow: visible;position: relative;z-index: 2;}
-.prepare-quotation-totals{grid-area: totals;}
-.job-details-list{margin: 0;display: grid;grid-template-columns: max-content 1fr;gap: 6px 14px;font-size: 13px;color: #123460;}
-.job-details-list dt{font-weight: 700;color: #5a6478;}
-.job-details-list dd{margin: 0;color: #101010;}
-.job-details-empty{color: #697386;font-style: italic;margin: 0;}
-.container-counts{display: grid;grid-template-columns: 1fr 1fr;gap: 0 10px;align-items: end;}
-.container-count-field{padding: 0;}
-.container-type-help{grid-column: 1 / -1;margin: 6px 0 0;color: #697386;font-size: 12px;}
-.container-allocation-hint{grid-column: 1 / -1;margin: 4px 0 0;padding: 6px 10px;border-radius: 6px;font-size: 12px;background: #fff3d6;color: #8a5a00;border: 1px solid #f4d56d;}
-.container-allocation-hint[data-status="match"]{background: #d4f4dc;color: #1f7a3e;border-color: #aee0bb;}
-.rate-schedule-breakdown{grid-column: 1 / -1;margin-top: 8px;border: 1px solid #e1e6ee;border-radius: 8px;background: #ffffff;}
-.rate-schedule-breakdown summary{list-style: none;cursor: pointer;display: flex;justify-content: space-between;align-items: center;padding: 10px 12px;font-size: 13px;font-weight: 700;color: #123460;}
-.rate-schedule-breakdown summary::-webkit-details-marker{display: none;}
-.rate-schedule-breakdown summary::before{content: '▸';margin-right: 8px;color: #697386;font-size: 11px;transition: transform .15s ease;}
-.rate-schedule-breakdown[open] summary::before{transform: rotate(90deg);}
-.rate-schedule-subtotal{font-weight: 800;color: #c0392b;}
-.rate-schedule-breakdown-body{padding: 8px 12px 12px;border-top: 1px solid #ececec;}
-.rate-schedule-empty{margin: 0;color: #697386;font-size: 12px;font-style: italic;}
-.rate-schedule-group + .rate-schedule-group{margin-top: 14px;}
-.rate-schedule-group h4{margin: 0 0 6px;font-size: 12px;color: #5a6478;text-transform: uppercase;letter-spacing: .04em;}
-.rate-schedule-table{width: 100%;border-collapse: collapse;font-size: 12px;color: #123460;}
-.rate-schedule-table thead th{text-align: left;background: #f3f4f6;padding: 6px 8px;font-weight: 700;}
-.rate-schedule-table th.numeric,.rate-schedule-table td.numeric{text-align: right;}
-.rate-schedule-table td{padding: 6px 8px;border-bottom: 1px solid #f0f0f0;}
-.rate-schedule-group-total td{font-weight: 700;border-bottom: 0;}
-.rate-schedule-summary-table{margin-top: 12px;border-top: 1px solid #e1e6ee;padding-top: 8px;}
-.rate-schedule-summary-table td{padding: 6px 8px;border-bottom: 0;}
-.rate-schedule-summary-table td:last-child{text-align: right;}
-.rate-schedule-grand-total td{font-weight: 800;color: #123460;border-top: 1px solid #ececec;padding-top: 8px;}
-.prepare-quotation-table-wrap{padding: 12px;background: #ffffff;}
-.prepare-quotation-table{width: 100%;border-collapse: collapse;font-size: 13px;color: #123460;}
-.prepare-quotation-table thead th{text-align: left;background: #d2d2d2;padding: 8px 10px;font-weight: 700;font-size: 12px;color: #101010;border-bottom: 1px solid #c2c2c2;}
-.prepare-quotation-table th.numeric,.prepare-quotation-table td.numeric{text-align: right;}
-.prepare-quotation-table td{padding: 8px 10px;border-bottom: 1px solid #ececec;vertical-align: middle;}
-.prepare-quotation-table input{width: 100%;min-height: 32px;border: 1px solid #d8dee8;border-radius: 6px;padding: 6px 8px;font-size: 13px;background: #ffffff;color: #123460;}
-.prepare-quotation-table td.numeric input{text-align: right;}
-.prepare-quotation-table input:focus{border-color: #f9a533;outline: none;box-shadow: 0 0 0 3px rgba(249,165,51,.18);}
-.row-remove{width: 28px;height: 28px;border: 1px solid #d8dee8;background: #ffffff;border-radius: 6px;color: #c0392b;font-size: 16px;line-height: 1;cursor: pointer;}
-.row-remove:hover{background: #fdecea;border-color: #f5c2c0;}
-.add-row-button{margin-top: 10px;padding: 8px 14px;border: 1px solid #c9c9c9;border-radius: 6px;background: #efefef;color: #101010;font-size: 13px;font-weight: 700;cursor: pointer;}
-.add-row-button:hover{background: #e2e2e2;}
-.discount-actions{display: flex;gap: 12px;align-items: center;margin-top: 10px;flex-wrap: wrap;}
-.suggested-discount{margin-left: auto;position: relative;}
-.suggested-discount summary{list-style: none;cursor: pointer;display: inline-flex;align-items: center;gap: 8px;padding: 6px 12px;background: #fef2d2;border: 1px solid #f4d56d;border-radius: 999px;color: #6b4d00;font-size: 13px;font-weight: 700;}
-.suggested-discount summary::-webkit-details-marker{display: none;}
-.suggested-discount-badge{display: inline-flex;align-items: center;justify-content: center;min-width: 20px;height: 20px;padding: 0 6px;background: #c0392b;color: #ffffff;border-radius: 999px;font-size: 11px;font-weight: 700;}
-.suggested-discount-list{list-style: none;padding: 8px;margin: 6px 0 0;background: #ffffff;border: 1px solid #ececec;border-radius: 8px;box-shadow: 0 6px 18px rgba(18,52,96,.12);position: absolute;right: 0;top: 100%;z-index: 10;min-width: 280px;max-width: min(360px,calc(100vw - 48px));}
-.suggested-discount-list li + li{margin-top: 6px;}
-.suggested-discount-apply{display: grid;grid-template-columns: 1fr auto;gap: 2px 10px;width: 100%;text-align: left;background: transparent;border: 1px solid transparent;border-radius: 6px;padding: 8px 10px;cursor: pointer;color: #123460;}
-.suggested-discount-apply [data-suggestion-rate]{color: #123460;}
-.suggested-discount-apply:hover{background: #fef9ee;border-color: #f4d56d;}
-.suggested-discount-apply strong{font-size: 13px;}
-.suggested-discount-apply span{color: #c0392b;font-weight: 700;font-size: 13px;}
-.suggested-discount-apply em{grid-column: 1 / -1;font-style: normal;color: #697386;font-size: 12px;}
-.prepare-quotation-totals .totals-stack{padding: 14px;background: #ffffff;display: grid;gap: 8px;}
-.apply-gst-toggle{display: inline-flex;align-items: center;gap: 8px;font-size: 13px;color: #123460;cursor: pointer;margin-top: 4px;}
-.apply-gst-toggle input{accent-color: #f9a533;}
-.totals-row{display: flex;justify-content: space-between;align-items: baseline;font-size: 14px;color: #123460;}
-.totals-row[hidden]{display: none;}
-.totals-row.discount-row span:last-child{color: #c0392b;font-weight: 700;}
-.totals-row.totals-final{margin-top: 8px;padding-top: 10px;border-top: 1px solid #ececec;font-size: 18px;font-weight: 800;}
-.review-decision-help{margin: 12px 12px 0;color: #697386;font-size: 13px;}
-@media (max-width: 980px){.prepare-quotation-grid{grid-template-columns: 1fr;grid-template-areas: "job" "lineitems" "additional" "discounts" "totals";}
-.prepare-quotation-actions{width: 100%;justify-content: flex-end;}
-}
-.quotation-detail-page{padding-bottom: 48px;}
-.quotation-detail-banner{background: #ecfdf3;color: #1f7a3e;border: 1px solid #aee0bb;border-radius: 10px;padding: 10px 14px;margin-bottom: 14px;font-size: 13px;font-weight: 700;}
-.quotation-detail-header{margin-bottom: 18px;}
-.quotation-detail-header h1{margin: 0;font-size: 28px;color: #f9a533;}
-.quotation-number{margin: 4px 0 0;font-size: 18px;font-weight: 800;color: #101010;}
-.quotation-detail-grid{display: grid;grid-template-columns: minmax(280px,1fr) minmax(0,1.6fr);gap: 24px;align-items: start;}
-.job-details-card,.charges-card{background: #ebebeb;border-radius: 14px;padding: 18px 20px;box-shadow: 0 12px 26px rgba(18,52,96,.06);}
-.job-details-card h2,.charges-card h2{margin: 0 0 12px;font-size: 14px;font-weight: 800;color: #101010;}
-.job-details-list{list-style: none;padding: 0;margin: 0;display: grid;gap: 6px;font-size: 13px;color: #123460;}
-.job-details-list li strong{color: #101010;font-weight: 700;margin-right: 4px;}
-.booking-note{margin: 22px 0 0;font-size: 12px;font-weight: 800;color: #101010;}
-.job-details-footer{margin-top: 18px;}
-.job-details-back{color: #123460;font-size: 12px;text-decoration: none;font-weight: 700;}
-.job-details-back:hover{text-decoration: underline;}
-.charges-table{width: 100%;border-collapse: collapse;font-size: 13px;color: #101010;}
-.charges-table thead th{text-align: left;font-size: 13px;font-weight: 800;padding: 0 12px 12px;color: #101010;border-bottom: 1px solid #c0c0c0;border-right: 1px solid #c0c0c0;}
-.charges-table thead th:last-child{border-right: 0;}
-.charges-table th.numeric,.charges-table td.numeric{text-align: right;}
-.charges-table tbody td{padding: 10px 12px;border-right: 1px solid #c0c0c0;}
-.charges-table tbody td:last-child{border-right: 0;}
-.charges-table tbody tr:not(:last-child):not(.container-detail-row) td{border-bottom: 1px solid #d6d6d6;}
-.charges-table tbody tr.container-detail-row td{border-right: 0;}
-.container-charges-row{cursor: pointer;}
-.container-charges-row td{font-weight: 700;}
-.container-charges-row em{font-style: normal;color: #5a6478;font-weight: 500;font-size: 12px;margin-left: 4px;}
-.container-charges-row:hover td{background: #e2e2e2;}
-.container-charges-row:focus-visible{outline: 2px solid #f9a533;outline-offset: -2px;}
-.container-charges-chevron{display: inline-block;margin-right: 8px;color: #697386;font-size: 11px;transition: transform .15s ease;}
-.container-charges-row.is-open .container-charges-chevron{transform: rotate(90deg);}
-.container-mix-detail{margin-top: 2px;margin-left: 19px;color: #5a6478;font-weight: 500;font-size: 12px;}
-.container-detail-row td{padding: 12px 14px 14px;background: #f5f5f5;border-top: 0;}
-.container-charges-group + .container-charges-group{margin-top: 12px;}
-.container-charges-group h4{margin: 4px 0 6px;font-size: 12px;color: #5a6478;text-transform: uppercase;letter-spacing: .04em;}
-.container-charges-table{width: 100%;border-collapse: collapse;font-size: 12px;color: #101010;}
-.container-charges-table thead th{text-align: left;background: #ececec;padding: 6px 8px;font-weight: 700;}
-.container-charges-table th.numeric,.container-charges-table td.numeric{text-align: right;}
-.container-charges-table td{padding: 6px 8px;border-bottom: 1px solid #e0e0e0;}
-.container-charges-group-total td{font-weight: 700;border-bottom: 0;}
-.container-charges-summary{margin-top: 10px;padding-top: 6px;border-top: 1px solid #d6d6d6;display: grid;gap: 4px;font-size: 12px;color: #101010;}
-.container-charges-summary > div{display: flex;justify-content: space-between;}
-.charges-subtotal{margin: 18px 0 0;display: flex;justify-content: flex-end;gap: 8px;font-size: 14px;font-weight: 800;color: #101010;}
-.charges-block{margin-top: 22px;}
-.charges-block-title{margin: 0 0 8px;font-size: 14px;font-weight: 800;color: #101010;}
-.charges-block-row{display: flex;justify-content: space-between;align-items: baseline;padding: 6px 0;font-size: 13px;color: #101010;}
-.charges-block-row span.numeric{text-align: right;}
-.charges-block-running{margin-top: 4px;padding-top: 8px;border-top: 1px solid #c0c0c0;display: flex;justify-content: flex-end;font-size: 13px;font-weight: 800;color: #101010;}
-.discount-amount{color: #c0392b;}
-.charges-total{margin-top: 22px;text-align: right;font-size: 24px;font-weight: 900;color: #101010;}
-@media (max-width: 980px){.quotation-detail-grid{grid-template-columns: 1fr;}
-}
-
-.section-label {
-    margin: 0 0 10px;
-    color: #f9a533;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-.main-area{min-width:0;flex:1}
-.demo{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 20px;padding-bottom:10px;border-bottom:1px solid #e3e7ec;font-size:13px;color:#546477}
-.demo strong{color:#123460;margin-right:auto}
-.demo button,.demo a{border-radius:6px;padding:8px 13px;background:#eef2f8;color:#123460;font-weight:bold;text-decoration:none}
-.demo [aria-pressed=true]{background:#123460;color:white}
-button{font:inherit;border:0;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #3282ce}
-.metric-icon:before{display:none}.metric-icon{display:grid;place-items:center}
-svg{vertical-align:middle}.overview-panel,.request-form-panel,.charges-card{min-width:0}
-.dashboard-card,.quotation-table-wrap,.charges-card,.prepare-quotation-table-wrap{overflow:auto}
-aside.sidebar{min-height:100vh}.side-nav a{text-decoration:none}
-.btn-secondary{border:1px solid #cfd7e2}.panel-tools button{display:grid;place-items:center}
-.table-view-button,.table-icon-action,.metric-card-action{cursor:pointer}
-.table-icon-action{background:transparent;color:#123460}
-.table-view-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.table-action-button{text-decoration:none}.side-nav{margin-bottom:22px}.overview-header{margin-bottom:16px}.dashboard-status{white-space:nowrap}.prepare-quotation-page .job-details-list{display:grid;grid-template-columns:1fr 1fr}.prepare-quotation-page dd{margin:0}.request-form-panel h2{font-size:17px;color:#123460}.activity-list{max-height:360px;overflow:auto}
-.overview-header .section-label{color:#123460}.overview-panel .panel-tools button{align-items:center}.overview-table td{overflow-wrap:anywhere}.dashboard-status{font-size:12px}.side-nav a{cursor:pointer}.staff-review-page input:disabled{color:#42556b}.quotation-request-actions button{white-space:normal}
-.notice{padding:12px;margin-bottom:15px;background:#edf8f3;color:#135f43;border-radius:6px}
-.request-form-field input:not([type=checkbox]),.request-form-field textarea{max-width:100%}
-.quotation-tabs,.quotation-request-actions,.prepare-quotation-actions{flex-wrap:wrap}
-.prepare-quotation-table input{min-width:65px}.prepare-quotation-table td:first-child input{min-width:105px}
-.activity-item p,.request-form-panel,.job-details-card{overflow-wrap:anywhere}
-small{line-height:1.4}.panel-tools{flex-wrap:wrap}.panel-heading{flex-wrap:wrap}
-@media(max-width:900px){.overview-table{min-width:470px}.overview-table-wrap{overflow:auto}.quotation-detail-grid,.prepare-quotation-grid,.request-form-two-column{display:flex;flex-direction:column;gap:15px}.quotation-requests-table{min-width:540px}.demo strong{width:100%}.quotation-tabs{gap:4px}}
-@media(max-width:620px){aside.sidebar{min-height:0}.logout{display:none}.logo{margin:0 auto 10px}.main-area{width:100%}.side-nav{display:flex;flex-direction:row;justify-content:center}.side-nav a{min-width:0;flex:1}.overview-header{flex-wrap:wrap}.panel-tools{display:flex}.staff-dashboard-header h1{font-size:25px}}
-@media print{.demo,.sidebar,.panel-tools,button{display:none!important}.main-area{padding:0}}
-.charges-total b{margin-left:12px}.review-decision-panel textarea{display:block;width:100%;padding:12px;border:1px solid #cbd2db;border-radius:6px;font:inherit;margin-top:8px}.review-decision-panel label{font-size:14px;color:#123460;font-weight:bold}.review-decision-panel .quotation-request-actions{margin-top:12px}.staff-dashboard-page .quotation-tab{white-space:normal}.overview-panel .table-view-button{min-width:62px}.dashboard-status.pending-approval{background:#fff1d6;color:#825319}
-</style></head>
-<body><div class="app-shell"><aside class="sidebar"><a class="logo" href="#dashboard"><span>INTERPORT</span></a><nav class="side-nav"></nav><a href="#exit" class="logout"><div class="logout-circle"></div>Logout</a></aside>
-<main class="main-area"><div class="demo"><strong>FleetPro demo · Fictional data only</strong><button id="customer" onclick="switchPortal(false)">Customer</button><button id="staff" onclick="switchPortal(true)">Staff</button><button onclick="reset()">Reset demo</button></div><div id="message" role="status"></div><section class="page-content" id="app"></section></main></div>
-<template id="customerPage"><section class="dashboard-page customer-overview"> <header class="overview-header"> <div> <p class="section-label">Customer portal</p> <h1>Dashboard Overview</h1> <p> Welcome back, Alex Morgan. Track quotation requests, bookings and deliveries from one place. </p> </div> </header> <section class="overview-metrics"></section><section class="overview-grid dashboard-overview-layout"> <article class="overview-panel overview-panel-requests"> <div class="panel-heading"> <div> <h2>Quotation Requests</h2> <p>Recent customer requests awaiting review, clarification or conversion.</p> </div> <div class="panel-tools" data-tools="requests"></div> </div> <div class="overview-table-wrap"> <table class="overview-table aligned-action-table"> <colgroup> <col class="overview-col-id" /> <col class="overview-col-secondary" /> <col class="overview-col-status" /> <col class="overview-col-action" /> </colgroup> <thead> <tr> <th>Request ID</th> <th>Date</th> <th>Status</th> <th>Action</th> </tr> </thead> <tbody data-list="requests"></tbody> </table> </div> </article> <article class="overview-panel overview-panel-activity"> <div class="panel-heading"> <div> <h2>Activity</h2> <p>Latest customer portal updates.</p> </div> </div> <div class="activity-list" id="events"></div></article> <article class="overview-panel overview-panel-quotations"> <div class="panel-heading"> <div> <h2>Quotations</h2> <p>Accepted requests converted into customer quotations.</p> </div> <div class="panel-tools" data-tools="quotes"></div> </div> <div class="overview-table-wrap"> <table class="overview-table aligned-action-table"> <colgroup> <col class="overview-col-id" /> <col class="overview-col-secondary" /> <col class="overview-col-status" /> <col class="overview-col-action" /> </colgroup> <thead> <tr> <th>Quote ID</th> <th>Job Type</th> <th>Total Cost</th> <th>Action</th> </tr> </thead> <tbody data-list="quotes"></tbody> </table> </div> </article> <article class="overview-panel overview-panel-bookings"> <div class="panel-heading"> <div> <h2>Bookings</h2> <p>Active jobs across import, export and storage.</p> </div> </div> <div class="overview-table-wrap"> <table class="overview-table compact"> <thead> <tr> <th>Booking ID</th> <th>Job Type</th> <th>Status</th> </tr> </thead> <tbody data-list="bookings"></tbody> </table> </div> </article> <article class="overview-panel overview-panel-deliveries"> <div class="panel-heading"> <div> <h2>Deliveries</h2> <p>Delivery progress and expected dates.</p> </div> </div> <div class="overview-table-wrap"> <table class="overview-table compact"> <thead> <tr> <th>Delivery ID</th> <th>Location</th> <th>Expected Date</th> <th>Status</th> <th>Action</th> </tr> </thead> <tbody data-list="deliveries"></tbody> </table> </div> </article> </section></section></template>
-<template id="inputs"><section class="request-form-panel"> <div class="request-form-section-title"> <h2>Customer Details</h2> </div> <div class="request-form-grid request-form-grid-four"> <div class="request-form-field"> <label for="CustomerName">Name</label> <input name="CustomerName" readonly /> </div> <div class="request-form-field"> <label for="CompanyName">Company</label> <input name="CompanyName" readonly /> </div> <div class="request-form-field"> <label for="CustomerEmail">Email</label> <input name="CustomerEmail" readonly /> </div> <div class="request-form-field"> <label for="PhoneNumber">Phone Number</label> <input name="PhoneNumber" readonly /> </div> </div> </section> <div class="request-form-two-column"> <section class="request-form-panel"> <div class="request-form-section-title"> <h2>Logistics Details</h2> </div> <div class="request-form-stack"> <div class="request-form-field"> <label for="SourceLocation">Source Location</label> <input name="SourceLocation" placeholder="Enter source location" /> </div> <div class="request-form-field"> <label for="DestinationLocation">Destination Location</label> <input name="DestinationLocation" placeholder="Enter destination location" /> </div> </div> </section> <section class="request-form-panel"> <div class="request-form-section-title"> <h2>Cargo Details</h2> </div> <div class="request-form-stack"> <div class="request-form-field"> <label for="NumberOfContainers">Number of containers</label> <input name="NumberOfContainers" type="number" min="1" /> </div> <div class="request-form-field"> <label for="PackageNature">Nature of package</label> <input name="PackageNature" placeholder="Describe the type of cargo" /> </div> <div class="request-checkbox-group"> <p>Nature of job</p> <label> <input type="checkbox" name="IsImport" /> Import </label> <label> <input type="checkbox" name="IsExport" /> Export </label> <label> <input type="checkbox" name="RequiresPacking" /> Storage / Packing </label> <label> <input type="checkbox" name="RequiresUnpacking" /> Delivery / Unpacking </label> </div> <div class="request-checkbox-group"> <p>Additional requirements</p> <label> <input type="checkbox" name="RequiresQuarantine" /> Quarantine required </label> <label> <input type="checkbox" name="RequiresFumigation" /> Fumigation required </label> </div> <div class="request-form-field"> <label for="SpecialRequirements">Special Requirements</label> <textarea name="SpecialRequirements" placeholder="Enter special requirement, e.g. fragile goods"></textarea> </div> </div> </section> </div> </template>
-<template id="staffPage"><section class="staff-dashboard-page"> <header class="staff-dashboard-header"> <h1>Staff Quotation Request Dashboard</h1> </header> <section class="quotation-requests-panel" aria-labelledby="quotation-requests-title"> <div class="quotation-requests-titlebar"> <h2 id="quotation-requests-title">Quotation Requests</h2> </div> <div id="queue"></div></section></section></template>
-<script>
-const $=s=>document.querySelector(s),app=$('#app'),key='fleetpro.portal.v2'
-const e=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const icon=(name,size=21)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+({
- Dashboard:'M3 3h7v10H3z M14 3h7v6h-7z M3 17h7v4H3z M14 13h7v8h-7z',
- Quotations:'M5 2h10l4 4v16H5z M15 2v5h4 M14 10h-4v3h4v3h-4 M12 9v8',
- Notifications:'M3 18h18l-2-3V10a7 7 0 0 0-14 0v5z M10 21h4 M12 2v1',
- requests:'M5 3h14v18H5z M8 8h8M8 12h8M8 16h5',bookings:'M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M9 15l2 2 4-4',
- deliveries:'M2 6h12v11H8m-4 0H2V6m12 4h5l3 4v3h-2m-4 0h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
- View:'M2 12Q12 -3 22 12Q12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
- Edit:'M3 21l1-5L17 3l4 4L8 20zM14 6l4 4',Filter:'M3 4h18l-7 9v6l-4 2v-8z',
- Print:'M6 8V3h12v5M6 17H2V9h20v8h-4M6 14h12v7H6z',Download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
- Expand:'M3 14v7h7m-7 0L21 3m-7 0h7v7'
-})[name]+'"/></svg>'
-const profile={CustomerName:'Alex Morgan',CompanyName:'Harbour Supply Co.',CustomerEmail:'alex@example.test',PhoneNumber:'0491 570 006'}
-const fields={SourceLocation:'Source Location',DestinationLocation:'Destination Location',NumberOfContainers:'Number of containers',PackageNature:'Nature of package',SpecialRequirements:'Special Requirements'}
-const checks={IsImport:'Import',IsExport:'Export',RequiresPacking:'Storage / Packing',RequiresUnpacking:'Delivery / Unpacking',RequiresQuarantine:'Quarantine',RequiresFumigation:'Fumigation'}
-const make=(id,status,from,to,cargo,n,quote,price)=>({id,status,SourceLocation:from,DestinationLocation:to,PackageNature:cargo,NumberOfContainers:n,IsImport:true,date:'12 Jun 2026',quote,lines:[['Freight',n,price||520]],charges:[],discounts:[],small:n,large:0})
-const seed=()=>({staff:false,rows:[make(105,'Not submitted','Brisbane','Milton','Paper',1),make(104,'Pending approval','Brisbane','Toowoomba','Machine parts',2),make(103,'Accepted','Gold Coast','Brisbane','Office furniture',1,'Pending',780),make(102,'Accepted','Brisbane','Sunshine Coast','Paper supplies',3,'Accepted',420),make(101,'Accepted','Ipswich','Brisbane','Timber',1,'Draft',340)],events:['Quotation QT-103 was sent for review','Booking BK-102 is awaiting approval']})
-let db=JSON.parse(sessionStorage.getItem(key)||'null')||seed()
-const cash=v=>Number(v).toLocaleString('en-AU',{style:'currency',currency:'AUD'})
-const subtotal=l=>l.reduce((s,a)=>s+Math.round(a[1]*a[2]*100),0)/100
-const total=r=>subtotal(r.lines)+subtotal(r.charges)-subtotal(r.discounts)
-const status=v=>'<span class="dashboard-status '+v.toLowerCase().replaceAll(' ','-')+'">'+v+'</span>'
-const link=(label,to,c='btn-secondary')=>'<a class="'+c+'" href="#'+to+'">'+label+'</a>'
-const row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
-const table=(headers,rows,c='overview-table')=>'<div class="overview-table-wrap"><table class="'+c+'"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+ (rows.join('')||'<tr><td colspan="'+headers.length+'">No matching records</td></tr>')+'</tbody></table></div>'
-const panel=(label,html)=>'<section class="request-form-panel"><div class="request-form-section-title"><h2>'+label+'</h2></div>'+html+'</section>'
-const title=(h,sub=db.staff?'Staff portal':'Customer portal',extra='')=>'<header class="overview-header"><div><p class="section-label">'+sub+'</p><h1>'+h+'</h1></div>'+extra+'</header>'
-const actions=buttons=>'<div class="quotation-request-actions">'+buttons+'</div>'
-const job=r=>Object.keys(checks).filter(k=>r[k]).map(k=>checks[k]).join(', ')||'Transport'
-const requests=()=>db.rows.filter(r=>!db.staff||r.status!=='Not submitted')
-const quotes=()=>db.rows.filter(r=>r.quote&&(db.staff||r.quote!=='Draft'))
-const bookings=()=>db.rows.filter(r=>r.quote==='Accepted').map(r=>['BK-'+r.id,job(r),'Pending']).concat([['BK-098','Export','Confirmed'],['BK-097','Storage','Processing']])
-const deliveries=[['DL-082','Lytton','18 Jun 2026','In progress'],['DL-081','Brisbane','19 Jun 2026','Confirmed']]
-const find=id=>db.rows.find(r=>r.id===Number(id))
-const save=()=>sessionStorage.setItem(key,JSON.stringify(db))
-function go(to){if(location.hash==='#'+to)render();else location.hash=to}
-function update(msg,to){db.events.unshift(msg);save();go(to);setTimeout(()=>{$('#message').textContent=msg;$('#message').className='notice'},60)}
-function switchPortal(staff){db.staff=staff;save();go('dashboard')}
-function reset(){db=seed();switchPortal(false)}
-function activity(){return db.events.map((m,i)=>'<div class="activity-item"><span class="activity-dot"></span><div><p>'+e(m)+'</p><small>'+(i===0?'Latest update':'Earlier')+'</small></div></div>').join('')}
-const openReq=r=>'<a class="table-icon-action" aria-label="Open request RQ-'+r.id+'" href="#request/'+r.id+'">'+icon(['Not submitted','Rejected'].includes(r.status)?'Edit':'View',17)+'</a>'
-const openQuote=r=>link(r.quote==='Draft'?'Prepare':'View',(r.quote==='Draft'?'prepare/':'review/')+r.id,'table-view-button')
-function downloadList(name){
- const data=name==='requests'?requests().map(r=>['RQ-'+r.id,r.date,r.status]):quotes().map(r=>['QT-'+r.id,r.quote,total(r).toFixed(2)])
- const a=document.createElement('a');a.download=name+'.csv';a.href=URL.createObjectURL(new Blob([data.map(x=>x.join(',')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)
-}
-function customerDashboard(){
- app.innerHTML=$('#customerPage').innerHTML
- const sections=[['requests','Quotation requests',db.rows.length,db.rows.filter(r=>r.status==='Pending approval').length+' awaiting approval'],['quotes','Quotations',quotes().length,'Accepted requests converted to quotes'],['bookings','Active bookings',bookings().length,'2 processing this week'],['deliveries','Deliveries',deliveries.length,'1 currently in progress']]
- $('.overview-metrics').innerHTML=sections.map(([id,label,n,desc])=>'<article class="metric-card"><span class="metric-icon">'+icon(id==='quotes'?'Quotations':id)+'</span><div><p>'+label+'</p><strong>'+n+'</strong><small>'+desc+'</small>'+link('View '+(id==='quotes'?'quotations':id),id,'metric-card-action')+'</div></article>').join('')
- $('#events').innerHTML=db.events.slice(0,3).map((m,i)=>'<div class="activity-item"><span class="activity-dot"></span><div><p>'+e(m)+'</p><small>'+(i?'Earlier':'Latest update')+'</small></div></div>').join('')
- for(const el of app.querySelectorAll('[data-tools]')){
-  const name=el.dataset.tools
-  for(const action of ['Filter','Print','Download','Expand']){
-   const b=document.createElement('button');b.title=action+' '+name;b.innerHTML=icon(action,17);b.onclick=()=>action==='Print'?window.print():action==='Download'?downloadList(name):go(name+(action==='Filter'?'/filter':''));el.append(b)
-  }
- }
- const list=(id,values)=>{$('[data-list='+id+']').innerHTML=values.map(row).join('')}
- list('requests',db.rows.slice(0,4).map(r=>['RQ-'+r.id,r.date,status(r.status),openReq(r)]))
- list('quotes',quotes().slice(0,4).map(r=>['QT-'+r.id,job(r),cash(total(r)),openQuote(r)]))
- list('bookings',bookings().slice(0,4).map(([id,j,s])=>[id,j,status(s)]))
- list('deliveries',deliveries.map(([id,l,d,s],i)=>[id,l,d,status(s),link('View','deliveries/'+i,'table-view-button')]))
-}
-function staffDashboard(tab=0){
- app.innerHTML=$('#staffPage').innerHTML
- const labels=['Pending Validation','Rejected','Accepted'],groups=['Pending approval','Rejected','Accepted'].map(s=>requests().filter(r=>r.status===s))
- $('#queue').innerHTML='<div class="quotation-tabs">'+labels.map((v,i)=>'<button class="quotation-tab '+(tab===i?'active':'')+'" onclick="staffDashboard('+i+')">'+v+' ('+groups[i].length+')</button>').join('')+'</div><div class="quotation-table-wrap quotation-tab-panel active">'+table(['Quotation Request ID','Customer','Company','Status',tab===2?'Quote ID':'Action'],groups[tab].map(r=>row(['RQ-'+r.id,profile.CustomerName,profile.CompanyName,'<span class="status-pill '+r.status.toLowerCase()+'">'+r.status+'</span>',tab===2?link('QT-'+r.id,(r.quote==='Draft'?'prepare/':'review/')+r.id,'table-action-button'):link(tab?'View':'Review','request/'+r.id,'table-action-button')])), 'quotation-requests-table')+'</div>'
-}
-function register(isQuote,filter='All'){
- const data=isQuote?quotes():requests(),k=isQuote?'quote':'status'
- const cols=isQuote?['Quotation Number',...(db.staff?['Client Name']:[]),'Date Issued','Status','Action']:['Request ID','Date','Status','Action']
- const rows=data.filter(r=>filter==='All'||r[k]===filter).map(r=>row([(isQuote?'QT-':'RQ-')+r.id,...(isQuote&&db.staff?[profile.CustomerName]:[]),isQuote?r.issued||r.date:r.date,status(r[k]),isQuote?openQuote(r):openReq(r)]))
- app.innerHTML='<section class="dashboard-page customer-overview quotation-requests-page">'+title(isQuote?(db.staff?'Quotations Dashboard':'Quotations'):'Quotation Requests',undefined,isQuote?'':link('＋ New Quotation Request','new','btn-primary'))+'<article class="overview-panel quotation-requests-page-panel"><div class="quotation-table-toolbar"><label class="status-filter-form">Status <select id="filter">'+['All',...new Set(data.map(r=>r[k]))].map(s=>'<option '+(s===filter?'selected':'')+'>'+s+'</option>').join('')+'</select></label></div>'+table(cols,rows,db.staff?'dashboard-table':'overview-table clean-dashboard-table')+'</article></section>'
- $('#filter').onchange=ev=>register(isQuote,ev.target.value)
-}
-function requestForm(r){
- const edit=!db.staff&&(!r||['Rejected','Not submitted'].includes(r.status))
- const decide=db.staff&&r?.status==='Pending approval'
- app.innerHTML='<section class="dashboard-page new-quotation-request-page staff-review-page">'+title(db.staff?'Review Quotation Request':r?'Quotation Request · RQ-'+r.id:'New Quotation Request','Quotation request')+(r?.reason?'<div class="notice">'+e(r.reason)+'</div>':'')+'<form id="request" class="quotation-request-form">'+$('#inputs').innerHTML+(decide?panel('Review Decision','<div class="request-form-field"><label for="reason">Customer rejection message</label><textarea id="reason" maxlength="250"></textarea></div>'):'')+actions(link(edit?'Cancel':'Back',db.staff?'dashboard':'requests')+(edit?'<button class="btn-secondary" value="draft" formnovalidate>Save Draft</button><button class="btn-primary" value="send">Create Quotation Request</button>':decide?'<button class="btn-secondary" value="reject">Reject Request</button><button class="btn-primary" value="accept">Accept Request</button>':''))+'</form></section>'
- const form=$('#request')
- for(const x of form.querySelectorAll('[name]')){
-  const k=x.name;x.id=k
-  if(x.type==='checkbox')x.checked=!!r?.[k]
-  else x.value=profile[k]??r?.[k]??(k==='NumberOfContainers'?1:'')
-  if(k==='NumberOfContainers')x.max=99
-  if(k in fields&&k!=='SpecialRequirements')x.required=true
-  x.disabled=!edit
- }
- form.onsubmit=ev=>{
-  ev.preventDefault();const action=ev.submitter.value
-  if(decide){
-   if(action==='reject'){r.reason=$('#reason').value.trim();if(!r.reason)return alert('Add a reason for the customer.');r.status='Rejected';return update('RQ-'+r.id+' rejected. '+r.reason,'dashboard')}
-   Object.assign(r,{status:'Accepted',quote:'Draft',lines:[['Transport',+r.NumberOfContainers,0]],discounts:[],charges:[],small:+r.NumberOfContainers,large:0})
-   return update('RQ-'+r.id+' accepted. Prepare QT-'+r.id+'.','prepare/'+r.id)
-  }
-  if(!edit)return
-  const data=new FormData(form),obj={}
-  for(const k in fields)obj[k]=String(data.get(k)||'').trim()
-  for(const k in checks)obj[k]=data.has(k)
-  if(action==='send'&&(!obj.SourceLocation||!obj.DestinationLocation||!obj.PackageNature))return alert('Enter the route and package details.')
-  if(action==='send'&&obj.SourceLocation.toLowerCase()===obj.DestinationLocation.toLowerCase())return alert('Enter different locations.')
-  if(!r){r={id:db.rows[0].id+1};db.rows.unshift(r)}
-  Object.assign(r,obj,{status:action==='send'?'Pending approval':'Not submitted',reason:'',date:new Date().toLocaleDateString('en-AU')})
-  update('RQ-'+r.id+(action==='send'?' submitted for staff review.':' saved as a draft.'),'dashboard')
- }
-}
-const details=r=>Object.entries({...fields,job:'Nature of job'}).map(([k,v])=>[v,e(k==='job'?job(r):r[k]||'—')])
-const parts={lines:'Line Items',charges:'Additional Charges',discounts:'Discounts'}
-function prepare(record){
- const r=structuredClone(record)
- function paint(){
-  const groups=Object.keys(parts).map(k=>{
-   const line=k==='lines'
-   return '<section class="request-form-panel prepare-quotation-'+({lines:'line-items',charges:'additional-charges',discounts:'discounts'}[k])+'"><div class="request-form-section-title"><h2>'+parts[k]+'</h2></div><div class="prepare-quotation-table-wrap">'+table(line?['Description','Qty','Rate','Total','']:['Description','Amount',''],r[k].map((a,i)=>{
-    const input=j=>'<input aria-label="'+parts[k]+' '+(i+1)+' '+['description','quantity','amount'][j]+'" data-item="'+k+':'+i+':'+j+'" '+(j?'type="number" min="'+(j===1?1:0)+'" max="999999" step="'+(j===1?1:0.01)+'"':'maxlength="65"')+' value="'+e(a[j])+'" required>'
-    return row([input(0),...(line?[input(1)]:[]),input(2),...(line?['<span id="cost'+i+'"></span>']:[]),'<button type="button" class="row-remove" aria-label="Remove row" data-remove="'+k+':'+i+'">×</button>'])
-   }),'prepare-quotation-table')+'</div><button type="button" class="add-row-button" data-add="'+k+'">＋ '+({lines:'Add Line Item',charges:'Add Charge',discounts:'Apply Discount'}[k])+'</button></section>'
-  }).join('')
-  app.innerHTML='<section class="dashboard-page prepare-quotation-page"><form id="pricing" class="prepare-quotation-form"><header class="prepare-quotation-header"><div><h1>Prepare Quotation</h1><p class="prepare-quotation-number">QT-'+r.id+'</p></div><small>Sample rates in AUD · Enter amounts manually</small></header><div class="prepare-quotation-grid"><section class="request-form-panel prepare-quotation-job-details"><div class="request-form-section-title"><h2>Job Details (From request)</h2></div><dl class="job-details-list">'+details(r).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><div class="container-counts">'+['small','large'].map((k,i)=>'<div class="request-form-field"><label for="'+k+'">'+(i?40:20)+'ft containers</label><input type="number" required min="0" id="'+k+'" value="'+r[k]+'"></div>').join('')+'</div></section>'+groups+'<section class="request-form-panel prepare-quotation-totals"><div class="request-form-section-title"><h2>Total</h2></div><div class="totals-stack" id="totals"></div></section></div><div class="prepare-quotation-actions prepare-quotation-actions-footer">'+link('Cancel','quotes')+'<button class="btn-secondary" value="draft">Save Draft</button><button class="btn-primary" value="send">Send Quotation</button></div></form></section>'
-  const calc=()=>{
-   r.lines.forEach((a,i)=>$('#cost'+i).textContent=cash(a[1]*a[2]))
-   $('#totals').innerHTML=Object.keys(parts).map(k=>'<div class="totals-row"><span>'+parts[k]+'</span><b>'+(k==='discounts'?'−':'')+cash(subtotal(r[k]))+'</b></div>').join('')+'<div class="totals-row totals-final"><span>Total (AUD)</span><strong>'+cash(total(r))+'</strong></div>'
-  }
-  calc()
-  $('#pricing').oninput=({target:x})=>{
-   if(x.dataset.item){const [k,i,j]=x.dataset.item.split(':');r[k][i][j]=j==='0'?x.value:+x.value}
-   else if(['small','large'].includes(x.id))r[x.id]=+x.value
-   calc()
-  }
-  for(const b of app.querySelectorAll('[data-add]'))b.onclick=()=>{r[b.dataset.add].push(['',1,0]);paint()}
-  for(const b of app.querySelectorAll('[data-remove]'))b.onclick=()=>{const [k,i]=b.dataset.remove.split(':');r[k].splice(+i,1);paint()}
-  $('#pricing').onsubmit=ev=>{
-   ev.preventDefault()
-   const send=ev.submitter.value==='send'
-   if(send&&r.small+r.large!==Number(r.NumberOfContainers))return alert('Container counts must match the request.')
-   if(send&&total(r)<=0)return alert('Enter a positive quotation total.')
-   if(send){r.quote='Pending';r.issued=new Date().toLocaleDateString('en-AU')}
-   Object.assign(record,r);update('QT-'+r.id+(send?' sent for customer review.':' saved as a staff draft.'),'quotes')
-  }
- }
- paint()
-}
-function review(r){
- const canRespond=!db.staff&&r.quote==='Pending'
- app.innerHTML='<section class="quotation-detail-page"><header class="quotation-detail-header"><h1>Quotation</h1><p class="quotation-number">QT-'+r.id+' '+status(r.quote)+'</p></header><div class="quotation-detail-grid"><aside class="job-details-card"><h2>Job Details</h2><ul class="job-details-list">'+details(r).map(([a,b])=>'<li><b>'+a+':</b> '+b+'</li>').join('')+'<li>'+r.small+' × 20ft, '+r.large+' × 40ft</li></ul>'+(canRespond?'<p class="booking-note">*Accepting this quotation will generate a booking request</p>':'')+'<div class="job-details-footer">'+link('← Back to quotations','quotes','job-details-back')+'</div></aside><article class="charges-card">'+table(['Description','Qty','Rate','Total'],r.lines.map(([d,q,p])=>row([e(d),q,cash(p),cash(p*q)])),'charges-table')+['charges','discounts'].map(k=>'<section class="charges-block"><h3 class="charges-block-title">'+parts[k]+'</h3>'+(r[k].map(([d,q,p])=>'<div class="charges-block-row"><span>'+e(d)+'</span><span>'+cash(p)+'</span></div>').join('')||'None')+'</section>').join('')+'<div class="charges-total"><span>Total (AUD)</span><b>'+cash(total(r))+'</b></div></article></div>'+(canRespond?'<section class="request-form-panel review-decision-panel"><h2>Respond to Quotation</h2><label for="reply">Message to quotation officer</label><textarea maxlength="250" id="reply"></textarea>'+actions('<button id="reject" class="btn-secondary">Reject Quotation</button><button id="accept" class="btn-primary">Accept Quotation</button>')+'</section>':r.reply?'<p>'+e(r.reply)+'</p>':'')+'</section>'
- if(canRespond)for(const [button,s] of [['accept','Accepted'],['reject','Rejected']])$('#'+button).onclick=()=>{
-  r.quote=s;r.reply=$('#reply').value.trim()
-  update('QT-'+r.id+' '+s.toLowerCase()+(s==='Accepted'?'. Booking BK-'+r.id+' created.':'.'),'dashboard')
- }
-}
-function render(){
- window.scrollTo(0,0)
- let [page,id]=location.hash.slice(1).split('/')
- if(page==='staff'){db.staff=true;page='dashboard'}
- if(!id&&page==='prepare'){db.staff=true;id=101}
- if(!id&&page==='review'){db.staff=false;id=103}
- const r=find(id)
- $('#customer').setAttribute('aria-pressed',String(!db.staff));$('#staff').setAttribute('aria-pressed',String(db.staff))
- const current=['quotes','prepare','review'].includes(page)?'quotes':page==='activity'?'activity':'dashboard'
- $('.side-nav').innerHTML=Object.entries({dashboard:'Dashboard',quotes:'Quotations',activity:'Notifications'}).map(([k,v])=>link('<span class="material-symbols-outlined nav-icon">'+icon(v,24)+'</span><span>'+v+'</span>',k,k===current?'active':'')).join('')
- $('#message').textContent='';$('#message').className=''
- if(page==='exit'){app.innerHTML=title('Choose a demo portal','FleetPro')+actions('<button class="btn-primary" onclick="switchPortal(false)">Customer</button><button class="btn-secondary" onclick="switchPortal(true)">Staff</button>');return}
- if(page==='activity'){app.innerHTML=title('Notifications')+panel('Activity','<div class="activity-list">'+activity()+'</div>');return}
- if(page==='quotes'||page==='requests'&&!db.staff){register(page==='quotes');if(id==='filter')$('#filter').focus();return}
- if(page==='new'&&!db.staff)return requestForm()
- if(page==='request'&&r&&requests().includes(r))return requestForm(r)
- if(page==='prepare'&&db.staff&&r?.quote==='Draft')return prepare(r)
- if(page==='review'&&r&&quotes().includes(r)&&r.quote!=='Draft')return review(r)
- if(page==='bookings'||page==='deliveries'){
-  const b=page==='bookings',records=b?bookings():id&&deliveries[id]?[deliveries[id]]:deliveries
-  app.innerHTML=title(b?'Bookings':'Deliveries')+table(b?['Booking ID','Job Type','Status']:['Delivery ID','Location','Expected Date','Status'],records.map(a=>row([...a.slice(0,-1),status(a.at(-1))])))+actions(link('Dashboard','dashboard'));return
- }
- if(db.staff)staffDashboard();else customerDashboard()
-}
-addEventListener('hashchange',render);render()
-
-</script></body></html>
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="logo" href="#dashboard">
+<span>INTERPORT</span>
+</a>
+<nav class="side-nav">
+</nav>
+<a href="#exit" class="logout">
+<div class="logout-circle">
+</div>Logout</a>
+</aside>
+<main class="main-area">
+<div class="demo">
+<aside role="note" class="demo-notice">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<circle cx="12" cy="12" r="9.5"/>
+<path d="M12 11v5M12 7.6v.2"/>
+</svg>
+<span>This demo uses fictional data. Changes stay in this browser tab and won’t create real quotes or bookings.</span>
+</aside>
+<button id="customer" onclick="switchPortal(false)">Customer</button>
+<button id="staff" onclick="switchPortal(true)">Staff</button>
+<button onclick="reset()">Reset demo</button>
+</div>
+<div id="message" role="status">
+</div>
+<section class="page-content" id="app">
+</section>
+</main>
+</div>
+<template id="customerPage">
+<section class="dashboard-page customer-overview"> <header class="overview-header"> <div> <p class="section-label">Customer portal</p> <h1>Dashboard Overview</h1> <p> Welcome back, Alex Morgan. Track quotation requests, bookings and deliveries from one place. </p> </div> </header> <section class="overview-metrics">
+</section>
+<section class="overview-grid dashboard-overview-layout"> <article class="overview-panel overview-panel-requests"> <div class="panel-heading"> <div> <h2>Quotation Requests</h2> <p>Recent customer requests awaiting review, clarification or conversion.</p> </div> <div class="panel-tools" data-tools="requests">
+</div> </div> <div class="overview-table-wrap"> <table class="overview-table aligned-action-table"> <colgroup> <col class="overview-col-id" /> <col class="overview-col-secondary" /> <col class="overview-col-status" /> <col class="overview-col-action" /> </colgroup> <thead> <tr> <th>Request ID</th> <th>Date</th> <th>Status</th> <th>Action</th> </tr> </thead> <tbody data-list="requests">
+</tbody> </table> </div> </article> <article class="overview-panel overview-panel-activity"> <div class="panel-heading"> <div> <h2>Activity</h2> <p>Latest customer portal updates.</p> </div> </div> <div class="activity-list" id="events">
+</div>
+</article> <article class="overview-panel overview-panel-quotations"> <div class="panel-heading"> <div> <h2>Quotations</h2> <p>Accepted requests converted into customer quotations.</p> </div> <div class="panel-tools" data-tools="quotes">
+</div> </div> <div class="overview-table-wrap"> <table class="overview-table aligned-action-table"> <colgroup> <col class="overview-col-id" /> <col class="overview-col-secondary" /> <col class="overview-col-status" /> <col class="overview-col-action" /> </colgroup> <thead> <tr> <th>Quote ID</th> <th>Job Type</th> <th>Total Cost</th> <th>Action</th> </tr> </thead> <tbody data-list="quotes">
+</tbody> </table> </div> </article> <article class="overview-panel overview-panel-bookings"> <div class="panel-heading"> <div> <h2>Bookings</h2> <p>Active jobs across import, export and storage.</p> </div> </div> <div class="overview-table-wrap"> <table class="overview-table compact"> <thead> <tr> <th>Booking ID</th> <th>Job Type</th> <th>Status</th> </tr> </thead> <tbody data-list="bookings">
+</tbody> </table> </div> </article> <article class="overview-panel overview-panel-deliveries"> <div class="panel-heading"> <div> <h2>Deliveries</h2> <p>Delivery progress and expected dates.</p> </div> </div> <div class="overview-table-wrap"> <table class="overview-table compact"> <thead> <tr> <th>Delivery ID</th> <th>Location</th> <th>Expected Date</th> <th>Status</th> <th>Action</th> </tr> </thead> <tbody data-list="deliveries">
+</tbody> </table> </div> </article> </section>
+</section>
+</template>
+<template id="inputs">
+<section class="request-form-panel"> <div class="request-form-section-title"> <h2>Customer Details</h2> </div> <div class="request-form-grid request-form-grid-four"> <div class="request-form-field"> <label for="CustomerName">Name</label> <input name="CustomerName" readonly /> </div> <div class="request-form-field"> <label for="CompanyName">Company</label> <input name="CompanyName" readonly /> </div> <div class="request-form-field"> <label for="CustomerEmail">Email</label> <input name="CustomerEmail" readonly /> </div> <div class="request-form-field"> <label for="PhoneNumber">Phone Number</label> <input name="PhoneNumber" readonly /> </div> </div> </section> <div class="request-form-two-column"> <section class="request-form-panel"> <div class="request-form-section-title"> <h2>Logistics Details</h2> </div> <div class="request-form-stack"> <div class="request-form-field"> <label for="SourceLocation">Source Location</label> <input name="SourceLocation" placeholder="Enter source location" /> </div> <div class="request-form-field"> <label for="DestinationLocation">Destination Location</label> <input name="DestinationLocation" placeholder="Enter destination location" /> </div> </div> </section> <section class="request-form-panel"> <div class="request-form-section-title"> <h2>Cargo Details</h2> </div> <div class="request-form-stack"> <div class="request-form-field"> <label for="NumberOfContainers">Number of containers</label> <input name="NumberOfContainers" type="number" min="1" /> </div> <div class="request-form-field"> <label for="PackageNature">Nature of package</label> <input name="PackageNature" placeholder="Describe the type of cargo" /> </div> <div class="request-checkbox-group"> <p>Nature of job</p> <label> <input type="checkbox" name="IsImport" /> Import </label> <label> <input type="checkbox" name="IsExport" /> Export </label> <label> <input type="checkbox" name="RequiresPacking" /> Storage / Packing </label> <label> <input type="checkbox" name="RequiresUnpacking" /> Delivery / Unpacking </label> </div> <div class="request-checkbox-group"> <p>Additional requirements</p> <label> <input type="checkbox" name="RequiresQuarantine" /> Quarantine required </label> <label> <input type="checkbox" name="RequiresFumigation" /> Fumigation required </label> </div> <div class="request-form-field"> <label for="SpecialRequirements">Special Requirements</label> <textarea name="SpecialRequirements" placeholder="Enter special requirement, e.g. fragile goods">
+</textarea> </div> </div> </section> </div> </template>
+<template id="staffPage">
+<section class="staff-dashboard-page"> <header class="staff-dashboard-header"> <h1>Staff Quotation Request Dashboard</h1> </header> <section class="quotation-requests-panel" aria-labelledby="quotation-requests-title"> <div class="quotation-requests-titlebar"> <h2 id="quotation-requests-title">Quotation Requests</h2> </div> <div id="queue">
+</div>
+</section>
+</section>
+</template>
+<script src="state.js">
+</script>
+<script src="dashboards.js">
+</script>
+<script src="requests.js">
+</script>
+<script src="quotations.js">
+</script>
+<script src="router.js">
+</script>
+</body>
+</html>

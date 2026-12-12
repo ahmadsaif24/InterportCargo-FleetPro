@@ -1,0 +1,25 @@
+name: Import reviewed FleetPro snapshot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-source.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and unpack the reviewed source tree
+        run: |
+          set -eu
+          test ! -e src
+          base64 -d fleetpro-source.tar.xz.b64 > "$RUNNER_TEMP/source.tar.xz"
+          echo "53b2748686c4d596eaac4122e4b171f21f9a37c9340ceaf01f846ef1b752fa91  $RUNNER_TEMP/source.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/source.tar.xz" src
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm fleetpro-source.tar.xz.b64
+          git add src
+          git commit -m 'Publish the sanitised FleetPro solution, Razor Pages, migrations and tests'
+          git push origin HEAD:main

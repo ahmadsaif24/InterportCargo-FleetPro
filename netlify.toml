@@ -1,0 +1,10 @@
+[build]
+  publish = "demo"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- demo/ netlify.toml"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"

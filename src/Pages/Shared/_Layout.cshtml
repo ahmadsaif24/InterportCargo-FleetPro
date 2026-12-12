@@ -136,6 +136,15 @@
                         </div>
                     </header>
                 }
+                <environment include="Development">
+                    <aside role="note" style="display:flex;align-items:center;gap:10px;padding:12px 14px;margin:12px 0;background:#f3f4f6;color:#414c59;border:1px solid #e2e5e9;border-radius:8px;font-size:14px">
+                        <svg aria-hidden="true" width="21" height="21" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                            <circle cx="12" cy="12" r="9.5" />
+                            <path d="M12 11v5M12 7.6v.2" />
+                        </svg>
+                        <span>The data shown is provided for demo purposes only and does not come from a production database.</span>
+                    </aside>
+                </environment>
                 @RenderBody()
             </section>
         </main>

@@ -1,0 +1,138 @@
+@page
+@model InterportCargo.Pages.CustomerQuotationsModel
+@{
+    ViewData["Title"] = "Quotations";
+}
+<section class="dashboard-page customer-overview quotation-requests-page">
+    <header class="overview-header quotation-requests-header">
+        <div>
+            <p class="section-label">Customer portal</p>
+            <h1>Quotations</h1>
+            <p>
+                Review quotations sent to your account and accept or reject each one.
+            </p>
+        </div>
+    </header>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="successMessage" class="success-message">
+            @successMessage
+        </div>
+    }
+
+    <article class="overview-panel quotation-requests-page-panel">
+        <div class="quotation-table-toolbar">
+            <form method="get" class="status-filter-form" id="statusFilterForm">
+                <label for="status">Status</label>
+
+                <select id="status"
+                        name="status"
+                        asp-for="StatusFilter"
+                        onchange="document.getElementById('statusFilterForm').submit();">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="overview-table-wrap">
+            <table class="overview-table quotation-requests-table clean-dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Quotation Number</th>
+                        <th>Date Issued</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Items.Any())
+                    {
+                        @foreach (var quotation in Model.Items)
+                        {
+                            <tr>
+                                <td>@quotation.QuotationNumber</td>
+                                <td>@quotation.DateIssued.ToString("dd/MM/yy")</td>
+                                <td>
+                                    <span class="dashboard-status @CustomerQuotationsModel.GetStatusCssClass(quotation.Status)">
+                                        @CustomerQuotationsModel.GetStatusLabel(quotation.Status)
+                                    </span>
+                                </td>
+                                <td>
+                                    <a class="table-icon-action"
+                                       asp-page="/CustomerQuotationDetail"
+                                       asp-route-id="@quotation.Id"
+                                       aria-label="View quotation @quotation.QuotationNumber">
+                                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty-table-message">
+                                No quotations found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="quotations-style-pagination">
+            <span>@Model.RangeStart–@Model.RangeEnd of @Model.TotalCount</span>
+
+            @if (Model.CurrentPage > 1)
+            {
+                <a asp-page="/CustomerQuotations"
+                   asp-route-status="@Model.StatusFilter"
+                   asp-route-p="@(Model.CurrentPage - 1)">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </a>
+            }
+            else
+            {
+                <span class="pagination-disabled">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </span>
+            }
+
+            @if (Model.CurrentPage < Model.TotalPages)
+            {
+                <a asp-page="/CustomerQuotations"
+                   asp-route-status="@Model.StatusFilter"
+                   asp-route-p="@(Model.CurrentPage + 1)">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </a>
+            }
+            else
+            {
+                <span class="pagination-disabled">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </span>
+            }
+        </div>
+    </article>
+</section>
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            const message = document.getElementById("successMessage");
+
+            if (message) {
+                message.style.transition = "opacity 0.4s ease";
+                message.style.opacity = "0";
+
+                setTimeout(function () {
+                    message.remove();
+                }, 400);
+            }
+        }, 3000);
+    </script>
+}

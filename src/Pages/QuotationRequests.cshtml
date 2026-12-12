@@ -1,0 +1,158 @@
+﻿@page
+@model InterportCargo.Pages.QuotationRequestsModel
+@{
+    ViewData["Title"] = "Quotation Requests";
+}
+<section class="dashboard-page customer-overview quotation-requests-page">
+    <header class="overview-header quotation-requests-header">
+        <div>
+            <p class="section-label">Customer portal</p>
+            <h1>Quotation Requests</h1>
+            <p>
+                View all quotation requests submitted by your account and track their current approval status.
+            </p>
+        </div>
+
+        <a class="btn-primary" asp-page="/NewQuotationRequest">
+            <span>New Quotation Request</span>
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+        </a>
+    </header>
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="successMessage" class="success-message">
+            @successMessage
+        </div>
+    }
+    <article class="overview-panel quotation-requests-page-panel">
+        <div class="quotation-table-toolbar">
+            <form method="get" class="status-filter-form" id="statusFilterForm">
+                <label for="status">Status</label>
+
+                <select id="status"
+                        name="status"
+                        asp-for="StatusFilter"
+                        onchange="document.getElementById('statusFilterForm').submit();">
+                    <option value="all">All</option>
+                    <option value="draft">Not Submitted</option>
+                    <option value="pending">Pending Approval</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </form>
+        </div>
+
+        <div class="overview-table-wrap">
+            <table class="overview-table quotation-requests-table clean-dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Items.Any())
+                    {
+                        @foreach (var request in Model.Items)
+                        {
+                            var isDraft = request.Status == InterportCargo.BusinessLogic.Entities.QuotationRequestStatus.NotSubmitted;
+
+                            <tr>
+                                <td>@request.RequestID</td>
+                                <td>@request.CreatedAt.ToString("dd/MM/yy")</td>
+                                <td>
+                                    <span class="dashboard-status @QuotationRequestsModel.GetStatusCssClass(request.Status)">
+                                        @QuotationRequestsModel.GetStatusLabel(request.Status)
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (isDraft)
+                                    {
+                                        <a class="table-icon-action"
+                                               asp-page="/NewQuotationRequest"
+                                               asp-route-id="@request.Id"
+                                               asp-route-mode="edit"
+                                               aria-label="Edit quotation request @request.RequestID">
+                                            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a class="table-icon-action"
+                                               asp-page="/NewQuotationRequest"
+                                               asp-route-id="@request.Id"
+                                               asp-route-mode="view"
+                                               aria-label="View quotation request @request.RequestID">
+                                            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty-table-message">
+                                No quotation requests found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="quotations-style-pagination">
+            <span>@Model.RangeStart–@Model.RangeEnd of @Model.TotalCount</span>
+
+            @if (Model.CurrentPage > 1)
+            {
+                <a asp-page="/QuotationRequests"
+                       asp-route-status="@Model.StatusFilter"
+                       asp-route-p="@(Model.CurrentPage - 1)">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </a>
+            }
+            else
+            {
+                <span class="pagination-disabled">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                </span>
+            }
+
+            @if (Model.CurrentPage < Model.TotalPages)
+            {
+                <a asp-page="/QuotationRequests"
+                       asp-route-status="@Model.StatusFilter"
+                       asp-route-p="@(Model.CurrentPage + 1)">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </a>
+            }
+            else
+            {
+                <span class="pagination-disabled">
+                    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </span>
+            }
+        </div>
+    </article>
+</section>
+@section Scripts {
+    <script>
+        setTimeout(function () {
+            const message = document.getElementById("successMessage");
+
+            if (message) {
+                message.style.transition = "opacity 0.4s ease";
+                message.style.opacity = "0";
+
+                setTimeout(function () {
+                    message.remove();
+                }, 400);
+            }
+        }, 3000);
+    </script>
+}

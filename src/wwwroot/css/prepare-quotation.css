@@ -1,0 +1,511 @@
+.prepare-quotation-page {
+    padding-bottom: 40px;
+}
+
+.prepare-quotation-success {
+    margin-top: -8px;
+    margin-bottom: 14px;
+}
+
+.prepare-quotation-form {
+    max-width: 1180px;
+}
+
+.prepare-quotation-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+    .prepare-quotation-header h1 {
+        color: #f9a533;
+        margin: 0;
+        font-size: 28px;
+    }
+
+.prepare-quotation-number {
+    margin: 4px 0 0;
+    color: #123460;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.prepare-quotation-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.prepare-quotation-actions-footer {
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.prepare-quotation-validation:empty {
+    display: none;
+}
+
+.prepare-quotation-validation {
+    margin-bottom: 10px;
+}
+
+.prepare-quotation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    grid-template-areas:
+        "job lineitems"
+        "additional discounts"
+        "additional totals";
+    gap: 14px;
+}
+
+.prepare-quotation-job-details { grid-area: job; }
+.prepare-quotation-line-items { grid-area: lineitems; }
+.prepare-quotation-additional-charges { grid-area: additional; }
+.prepare-quotation-discounts {
+    grid-area: discounts;
+    overflow: visible;
+    position: relative;
+    z-index: 2;
+}
+.prepare-quotation-totals { grid-area: totals; }
+
+.job-details-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 6px 14px;
+    font-size: 13px;
+    color: #123460;
+}
+
+    .job-details-list dt {
+        font-weight: 700;
+        color: #5a6478;
+    }
+
+    .job-details-list dd {
+        margin: 0;
+        color: #101010;
+    }
+
+.job-details-empty {
+    color: #697386;
+    font-style: italic;
+    margin: 0;
+}
+
+.container-counts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+    align-items: end;
+}
+
+.container-count-field {
+    padding: 0;
+}
+
+.container-type-help {
+    grid-column: 1 / -1;
+    margin: 6px 0 0;
+    color: #697386;
+    font-size: 12px;
+}
+
+.container-allocation-hint {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    background: #fff3d6;
+    color: #8a5a00;
+    border: 1px solid #f4d56d;
+}
+
+    .container-allocation-hint[data-status="match"] {
+        background: #d4f4dc;
+        color: #1f7a3e;
+        border-color: #aee0bb;
+    }
+
+.rate-schedule-breakdown {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    border: 1px solid #e1e6ee;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+    .rate-schedule-breakdown summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #123460;
+    }
+
+        .rate-schedule-breakdown summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .rate-schedule-breakdown summary::before {
+            content: '▸';
+            margin-right: 8px;
+            color: #697386;
+            font-size: 11px;
+            transition: transform .15s ease;
+        }
+
+    .rate-schedule-breakdown[open] summary::before {
+        transform: rotate(90deg);
+    }
+
+.rate-schedule-subtotal {
+    font-weight: 800;
+    color: #c0392b;
+}
+
+.rate-schedule-breakdown-body {
+    padding: 8px 12px 12px;
+    border-top: 1px solid #ececec;
+}
+
+.rate-schedule-empty {
+    margin: 0;
+    color: #697386;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.rate-schedule-group + .rate-schedule-group {
+    margin-top: 14px;
+}
+
+.rate-schedule-group h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #5a6478;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.rate-schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #123460;
+}
+
+    .rate-schedule-table thead th {
+        text-align: left;
+        background: #f3f4f6;
+        padding: 6px 8px;
+        font-weight: 700;
+    }
+
+    .rate-schedule-table th.numeric,
+    .rate-schedule-table td.numeric {
+        text-align: right;
+    }
+
+    .rate-schedule-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+.rate-schedule-group-total td {
+    font-weight: 700;
+    border-bottom: 0;
+}
+
+.rate-schedule-summary-table {
+    margin-top: 12px;
+    border-top: 1px solid #e1e6ee;
+    padding-top: 8px;
+}
+
+    .rate-schedule-summary-table td {
+        padding: 6px 8px;
+        border-bottom: 0;
+    }
+
+    .rate-schedule-summary-table td:last-child {
+        text-align: right;
+    }
+
+.rate-schedule-grand-total td {
+    font-weight: 800;
+    color: #123460;
+    border-top: 1px solid #ececec;
+    padding-top: 8px;
+}
+
+.prepare-quotation-table-wrap {
+    padding: 12px;
+    background: #ffffff;
+}
+
+.prepare-quotation-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #123460;
+}
+
+    .prepare-quotation-table thead th {
+        text-align: left;
+        background: #d2d2d2;
+        padding: 8px 10px;
+        font-weight: 700;
+        font-size: 12px;
+        color: #101010;
+        border-bottom: 1px solid #c2c2c2;
+    }
+
+    .prepare-quotation-table th.numeric,
+    .prepare-quotation-table td.numeric {
+        text-align: right;
+    }
+
+    .prepare-quotation-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ececec;
+        vertical-align: middle;
+    }
+
+    .prepare-quotation-table input {
+        width: 100%;
+        min-height: 32px;
+        border: 1px solid #d8dee8;
+        border-radius: 6px;
+        padding: 6px 8px;
+        font-size: 13px;
+        background: #ffffff;
+        color: #123460;
+    }
+
+        .prepare-quotation-table td.numeric input {
+            text-align: right;
+        }
+
+        .prepare-quotation-table input:focus {
+            border-color: #f9a533;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(249, 165, 51, .18);
+        }
+
+.row-remove {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #d8dee8;
+    background: #ffffff;
+    border-radius: 6px;
+    color: #c0392b;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .row-remove:hover {
+        background: #fdecea;
+        border-color: #f5c2c0;
+    }
+
+.add-row-button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    background: #efefef;
+    color: #101010;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .add-row-button:hover {
+        background: #e2e2e2;
+    }
+
+.discount-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.suggested-discount {
+    margin-left: auto;
+    position: relative;
+}
+
+    .suggested-discount summary {
+        list-style: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        background: #fef2d2;
+        border: 1px solid #f4d56d;
+        border-radius: 999px;
+        color: #6b4d00;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .suggested-discount summary::-webkit-details-marker {
+            display: none;
+        }
+
+.suggested-discount-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: #c0392b;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.suggested-discount-list {
+    list-style: none;
+    padding: 8px;
+    margin: 6px 0 0;
+    background: #ffffff;
+    border: 1px solid #ececec;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgba(18, 52, 96, .12);
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 10;
+    min-width: 280px;
+    max-width: min(360px, calc(100vw - 48px));
+}
+
+    .suggested-discount-list li + li {
+        margin-top: 6px;
+    }
+
+.suggested-discount-apply {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 10px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    color: #123460;
+}
+
+    .suggested-discount-apply [data-suggestion-rate] {
+        color: #123460;
+    }
+
+    .suggested-discount-apply:hover {
+        background: #fef9ee;
+        border-color: #f4d56d;
+    }
+
+    .suggested-discount-apply strong {
+        font-size: 13px;
+    }
+
+    .suggested-discount-apply span {
+        color: #c0392b;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .suggested-discount-apply em {
+        grid-column: 1 / -1;
+        font-style: normal;
+        color: #697386;
+        font-size: 12px;
+    }
+
+.prepare-quotation-totals .totals-stack {
+    padding: 14px;
+    background: #ffffff;
+    display: grid;
+    gap: 8px;
+}
+
+.apply-gst-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #123460;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+    .apply-gst-toggle input {
+        accent-color: #f9a533;
+    }
+
+.totals-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+    color: #123460;
+}
+
+    .totals-row[hidden] {
+        display: none;
+    }
+
+    .totals-row.discount-row span:last-child {
+        color: #c0392b;
+        font-weight: 700;
+    }
+
+    .totals-row.totals-final {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid #ececec;
+        font-size: 18px;
+        font-weight: 800;
+    }
+
+.review-decision-help {
+    margin: 12px 12px 0;
+    color: #697386;
+    font-size: 13px;
+}
+
+@media (max-width: 980px) {
+    .prepare-quotation-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "job"
+            "lineitems"
+            "additional"
+            "discounts"
+            "totals";
+    }
+
+    .prepare-quotation-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

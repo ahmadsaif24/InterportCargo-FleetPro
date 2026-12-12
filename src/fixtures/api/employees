@@ -1,0 +1,34 @@
+[
+  {
+    "employeeId": 42,
+    "firstName": "Morgan",
+    "lastName": "Sample",
+    "email": "morgan@example.com",
+    "jobTitle": "Quotation Officer",
+    "departmentName": "Quotations"
+  },
+  {
+    "employeeId": 43,
+    "firstName": "Taylor",
+    "lastName": "Sample",
+    "email": "taylor@example.com",
+    "jobTitle": "Quotation Officer",
+    "departmentName": "Quotations"
+  },
+  {
+    "employeeId": 44,
+    "firstName": "Jamie",
+    "lastName": "Sample",
+    "email": "jamie@example.com",
+    "jobTitle": "Quotation Officer",
+    "departmentName": "Quotations"
+  },
+  {
+    "employeeId": 45,
+    "firstName": "Riley",
+    "lastName": "Sample",
+    "email": "riley@example.com",
+    "jobTitle": "Quotation Officer",
+    "departmentName": "Quotations"
+  }
+]

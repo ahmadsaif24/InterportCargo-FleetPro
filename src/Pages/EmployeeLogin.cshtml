@@ -1,0 +1,115 @@
+﻿@* @page
+@model InterportCargo.Pages.EmployeeLoginModel
+@{
+    ViewData["Title"] = "Staff Login";
+}
+
+<section class="login-page">
+    <div class="staff-login-panel">
+        <form class="login-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-section">
+                <div>
+                    <p class="section-label">Secure access</p>
+                    <h2>Staff login</h2>
+                </div>
+
+                <div class="form-grid login-form-grid">
+                    <div class="form-field form-field-wide">
+                        <label asp-for="StaffEmail">Employee email</label>
+                        <input asp-for="StaffEmail" type="email" autocomplete="username" />
+                        <span asp-validation-for="StaffEmail" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-field form-field-wide">
+                        <label asp-for="HRKey">HR key</label>
+                        <input asp-for="HRKey" type="password" autocomplete="one-time-code" />
+                        <span asp-validation-for="HRKey" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-form-actions">
+                <a class="btn-secondary" asp-page="/Index">Back to Home</a>
+                <button class="btn-primary" type="submit">Login</button>
+            </div>
+        </form>
+    </div>
+</section>
+ *@
+@page
+@model InterportCargo.Pages.EmployeeLoginModel
+@{
+    ViewData["Title"] = "Staff Login";
+}
+
+<section class="register-page">
+    <div class="register-intro">
+        <p class="eyebrow">Staff access</p>
+        <h1>Interport staff portal</h1>
+        <p>
+            Staff members can log in using their employee email and HR-issued key
+            to access authorised portal functions.
+        </p>
+
+        <div class="login-benefits">
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                <span>Access is verified through the HR system</span>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+                <span>Use your employee email and HR key</span>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">workspaces</span>
+                <span>Access functions based on your staff role</span>
+            </div>
+        </div>
+    </div>
+
+    <form class="register-form .portal-login-form" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-section">
+            <div>
+                <p class="section-label">Secure access</p>
+                <h2>Staff login</h2>
+            </div>
+
+            <div class="form-grid login-form-grid">
+                <div class="form-field form-field-wide">
+                    <label asp-for="StaffEmail">Employee email</label>
+                    <input asp-for="StaffEmail" type="email" autocomplete="username" />
+                    <span asp-validation-for="StaffEmail" class="text-danger"></span>
+                </div>
+
+                <div class="form-field form-field-wide">
+                    <label asp-for="HRKey">HR key</label>
+                    <input asp-for="HRKey" type="password" autocomplete="one-time-code" />
+                    <span asp-validation-for="HRKey" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-support-panel">
+            <h3>Staff access only</h3>
+            <p>
+                This login is for authorised Interport staff members. Employee details
+                are verified against the HR system before access is granted.
+            </p>
+        </div>
+
+        <div class="register-form-actions">
+            <a class="btn-secondary" asp-page="/Index">Back to Home</a>
+            <button class="btn-primary" type="submit">Login</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

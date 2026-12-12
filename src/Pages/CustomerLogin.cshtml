@@ -1,0 +1,99 @@
+﻿@page
+@model InterportCargo.Pages.CustomerLoginModel
+@{
+    ViewData["Title"] = "Customer Login";
+}
+
+<section class="register-page">
+    <div class="register-intro">
+        <p class="eyebrow">Customer access</p>
+        <h1>Welcome back to your Interport portal</h1>
+        <p>
+            Log in to access your saved customer details, submit service requests,
+            track updates, and manage your Interport account online.
+        </p>
+
+        <div class="login-benefits">
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                <span>Access your saved customer details</span>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">request_quote</span>
+                <span>Submit and manage service requests</span>
+            </div>
+
+            <div class="login-benefit-item">
+                <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+                <span>View portal updates and notifications</span>
+            </div>
+        </div>
+    </div>
+
+    <form class="register-form portal-login-form" method="post">
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div id="successMessage" class="success-message">
+                @successMessage
+            </div>
+        }
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-section">
+            <div>
+                <p class="section-label">Account access</p>
+                <h2>Customer login</h2>
+            </div>
+
+            <div class="form-grid login-form-grid">
+                <div class="form-field form-field-wide">
+                    <label asp-for="Username">Username / email address</label>
+                    <input asp-for="Username" type="email" autocomplete="username" />
+                    <span asp-validation-for="Username" class="text-danger"></span>
+                </div>
+
+                <div class="form-field form-field-wide">
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-support-panel">
+            <h3>New to the portal?</h3>
+            <p>
+                Create a customer account so your company and contact details can be saved
+                for future Interport service requests.
+            </p>
+
+            <a class="support-panel-button" asp-page="/Register">Register as Customer</a>
+        </div>
+
+        <div class="register-form-actions">
+            <a class="btn-secondary" asp-page="/Index">Back to Home</a>
+            <button class="btn-primary" type="submit">Login</button>
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        setTimeout(function () {
+            const message = document.getElementById("successMessage");
+
+            if (message) {
+                message.style.transition = "opacity 0.4s ease";
+                message.style.opacity = "0";
+
+                setTimeout(function () {
+                    message.remove();
+                }, 400);
+            }
+        }, 3000);
+    </script>
+}

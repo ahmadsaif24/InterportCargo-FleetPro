@@ -1,0 +1,127 @@
+﻿@page
+@model InterportCargo.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="register-page">
+    <div class="register-intro">
+        <p class="eyebrow">Customer registration</p>
+        <h1>Create your Interport portal account</h1>
+        <p>
+            Register your company and contact details to begin submitting quotation requests
+            and managing cargo service information online.
+        </p>
+    </div>
+
+    <form class="register-form" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-section">
+            <div>
+                <p class="section-label">Primary contact details</p>
+                <h2>Tell us who will manage this account</h2>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label asp-for="Customer.FirstName">First name</label>
+                    <input asp-for="Customer.FirstName" type="text" autocomplete="given-name" />
+                    <span asp-validation-for="Customer.FirstName" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Customer.FamilyName">Family name</label>
+                    <input asp-for="Customer.FamilyName" type="text" autocomplete="family-name" />
+                    <span asp-validation-for="Customer.FamilyName" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div>
+                <p class="section-label">Company details</p>
+                <h2>Tell us about your business</h2>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field">
+                    <label asp-for="Customer.CompanyName">Company name</label>
+                    <input asp-for="Customer.CompanyName" type="text" autocomplete="organization" />
+                    <span asp-validation-for="Customer.CompanyName" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Customer.PhoneNumber">Phone number</label>
+                    <input asp-for="Customer.PhoneNumber" type="tel" autocomplete="tel" />
+                    <span asp-validation-for="Customer.PhoneNumber" class="text-danger"></span>
+                </div>
+
+                <div class="form-field form-field-wide">
+                    <label asp-for="Customer.Address">Company address</label>
+                    <input asp-for="Customer.Address" type="text" autocomplete="street-address" />
+                    <span asp-validation-for="Customer.Address" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div>
+                <p class="section-label">Account access</p>
+                <h2>Set up your login</h2>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-field form-field-wide">
+                    <label asp-for="Customer.Email">Email address</label>
+                    <input asp-for="Customer.Email" type="email" autocomplete="username" />
+                    <span asp-validation-for="Customer.Email" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="Password">Password</label>
+                    <input asp-for="Password" type="password" autocomplete="new-password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-field">
+                    <label asp-for="ConfirmPassword">Confirm password</label>
+                    <input asp-for="ConfirmPassword" type="password" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="register-form-actions">
+            <a class="btn-secondary" asp-page="/Index">Back to Home</a>
+            <button class="btn-primary" type="submit">Create Account</button>
+        </div>
+    </form>
+</section>
+@section Scripts {
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const validationMessages = document.querySelectorAll("[data-valmsg-for]");
+
+            for (const message of validationMessages) {
+                if (message.textContent.trim().length > 0) {
+                    const fieldName = message.getAttribute("data-valmsg-for");
+                    const field = document.querySelector(`[name="${fieldName}"]`);
+
+                    if (field) {
+                        field.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                        });
+
+                        setTimeout(function () {
+                            field.focus();
+                        }, 400);
+                    }
+
+                    break;
+                }
+            }
+        });
+    </script>
+}

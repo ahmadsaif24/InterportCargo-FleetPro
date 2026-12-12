@@ -1,0 +1,289 @@
+@page "{id:int}"
+@using System.Text.Json
+@using InterportCargo.BusinessLogic.Entities
+@model InterportCargo.Pages.PrepareQuotationModel
+@{
+    ViewData["Title"] = "Prepare Quotation";
+    var quotation = Model.Quotation!;
+    var request = quotation.QuotationRequest;
+
+    var jsonOptions = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+    var rateScheduleJson = JsonSerializer.Serialize(
+        Model.RateSchedules.ToDictionary(
+            kv => ((int)kv.Key).ToString(),
+            kv => kv.Value),
+        jsonOptions);
+
+    var suggestionsJson = JsonSerializer.Serialize(Model.DiscountSuggestions, jsonOptions);
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/prepare-quotation.js" asp-append-version="true"></script>
+}
+
+<link rel="stylesheet" href="~/css/prepare-quotation.css" asp-append-version="true" />
+
+<section class="dashboard-page prepare-quotation-page">
+    @if (TempData["SuccessMessage"] is string success)
+    {
+        <div class="success-message prepare-quotation-success">@success</div>
+    }
+
+    <form method="post" class="prepare-quotation-form" data-prepare-quotation>
+        <header class="prepare-quotation-header">
+            <div>
+                <h1>Prepare Quotation</h1>
+                <p class="prepare-quotation-number">@quotation.QuotationNumber</p>
+            </div>
+        </header>
+
+        <div asp-validation-summary="ModelOnly" class="text-danger prepare-quotation-validation"></div>
+
+        <div class="prepare-quotation-grid">
+            <section class="request-form-panel prepare-quotation-job-details">
+                <div class="request-form-section-title">
+                    <h2>Job Details (From request)</h2>
+                </div>
+                <div class="request-form-stack">
+                    @if (request is not null)
+                    {
+                        <dl class="job-details-list">
+                            <dt>Source Location</dt>
+                            <dd>@request.SourceLocation</dd>
+
+                            <dt>Destination Location</dt>
+                            <dd>@request.DestinationLocation</dd>
+
+                            <dt>Number of Containers</dt>
+                            <dd>@request.NumberOfContainers</dd>
+
+                            <dt>Job Type</dt>
+                            <dd>@StaffQuotationRequestDetailModel.GetNatureOfJob(request)</dd>
+
+                            <dt>Special Requirements</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(request.SpecialRequirements) ? "—" : request.SpecialRequirements)</dd>
+                        </dl>
+                    }
+                    else
+                    {
+                        <p class="job-details-empty">No source request linked to this quotation.</p>
+                    }
+
+                    <div class="container-counts"
+                         data-requested-containers="@(request?.NumberOfContainers.ToString() ?? string.Empty)">
+                        <div class="request-form-field container-count-field">
+                            <label asp-for="Input.TwentyFootCount">20ft containers</label>
+                            <input asp-for="Input.TwentyFootCount" type="number" min="0" max="999" data-twenty-count />
+                            <span asp-validation-for="Input.TwentyFootCount" class="text-danger"></span>
+                        </div>
+                        <div class="request-form-field container-count-field">
+                            <label asp-for="Input.FortyFootCount">40ft containers</label>
+                            <input asp-for="Input.FortyFootCount" type="number" min="0" max="999" data-forty-count />
+                            <span asp-validation-for="Input.FortyFootCount" class="text-danger"></span>
+                        </div>
+                        @if (request is not null)
+                        {
+                            <p class="container-allocation-hint" data-allocation-hint>
+                                Customer requested <strong>@request.NumberOfContainers</strong> container@(request.NumberOfContainers == 1 ? string.Empty : "s")
+                                — allocate them between 20ft and 40ft (totals must match before sending).
+                            </p>
+                        }
+                        <p class="container-type-help">
+                            Container counts drive the rate-schedule charges below — those flow straight into the subtotal.
+                        </p>
+
+                        <details class="rate-schedule-breakdown">
+                            <summary>
+                                <span>Container charges (incl. 10% GST)</span>
+                                <span class="rate-schedule-subtotal" data-schedule-subtotal>$0.00</span>
+                            </summary>
+                            <div class="rate-schedule-breakdown-body" data-schedule-breakdown>
+                                <p class="rate-schedule-empty">Enter a container count to see the rate-schedule breakdown.</p>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <section class="request-form-panel prepare-quotation-line-items">
+                <div class="request-form-section-title">
+                    <h2>Line Items</h2>
+                </div>
+                <div class="prepare-quotation-table-wrap">
+                    <table class="prepare-quotation-table" data-table="lineItems">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th class="numeric">Qty</th>
+                                <th class="numeric">Rate</th>
+                                <th class="numeric">Total</th>
+                                <th aria-label="Remove"></th>
+                            </tr>
+                        </thead>
+                        <tbody data-rows>
+                            @for (var i = 0; i < Model.Input.LineItems.Count; i++)
+                            {
+                                var item = Model.Input.LineItems[i];
+                                <tr data-row>
+                                    <td>
+                                        <input name="Input.LineItems[@i].Description" value="@item.Description" placeholder="Description" />
+                                    </td>
+                                    <td class="numeric">
+                                        <input name="Input.LineItems[@i].Quantity" value="@item.Quantity" type="number" min="1" data-qty />
+                                    </td>
+                                    <td class="numeric">
+                                        <input name="Input.LineItems[@i].UnitPrice" value="@item.UnitPrice.ToString("0.##")" type="number" step="0.01" min="0" data-rate />
+                                    </td>
+                                    <td class="numeric" data-line-total>@(item.UnitPrice * item.Quantity).ToString("N2")</td>
+                                    <td>
+                                        <button type="button" class="row-remove" data-remove aria-label="Remove line item">×</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <button type="button" class="add-row-button" data-add-row="lineItems">＋ Add Line Item</button>
+                </div>
+            </section>
+
+            <section class="request-form-panel prepare-quotation-additional-charges">
+                <div class="request-form-section-title">
+                    <h2>Additional Charges</h2>
+                </div>
+                <div class="prepare-quotation-table-wrap">
+                    <table class="prepare-quotation-table" data-table="additionalCharges">
+                        <thead>
+                            <tr>
+                                <th>Charge Type</th>
+                                <th class="numeric">Amount</th>
+                                <th aria-label="Remove"></th>
+                            </tr>
+                        </thead>
+                        <tbody data-rows>
+                            @for (var i = 0; i < Model.Input.AdditionalCharges.Count; i++)
+                            {
+                                var charge = Model.Input.AdditionalCharges[i];
+                                <tr data-row>
+                                    <td>
+                                        <input name="Input.AdditionalCharges[@i].Description" value="@charge.Description" placeholder="Charge type" />
+                                    </td>
+                                    <td class="numeric">
+                                        <input name="Input.AdditionalCharges[@i].Amount" value="@charge.Amount.ToString("0.##")" type="number" step="0.01" min="0" data-amount />
+                                    </td>
+                                    <td>
+                                        <button type="button" class="row-remove" data-remove aria-label="Remove charge">×</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <button type="button" class="add-row-button" data-add-row="additionalCharges">＋ Add Charge</button>
+                </div>
+            </section>
+
+            <section class="request-form-panel prepare-quotation-discounts">
+                <div class="request-form-section-title">
+                    <h2>Discounts</h2>
+                </div>
+                <div class="prepare-quotation-table-wrap">
+                    <table class="prepare-quotation-table" data-table="discounts">
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th class="numeric">Amount</th>
+                                <th aria-label="Remove"></th>
+                            </tr>
+                        </thead>
+                        <tbody data-rows>
+                            @for (var i = 0; i < Model.Input.Discounts.Count; i++)
+                            {
+                                var discount = Model.Input.Discounts[i];
+                                var suggestion = Model.DiscountSuggestions.FirstOrDefault(s =>
+                                    string.Equals(s.Description, discount.Description, StringComparison.OrdinalIgnoreCase));
+                                var percentageDiscount = suggestion is not null && suggestion.Percentage > 0;
+                                <tr data-row data-percentage-discount="@(percentageDiscount ? suggestion!.Percentage.ToString("0.####") : null)">
+                                    <td>
+                                        <input name="Input.Discounts[@i].Description" value="@discount.Description" placeholder="Discount type" />
+                                    </td>
+                                    <td class="numeric">
+                                        <input name="Input.Discounts[@i].Amount" value="@discount.Amount.ToString("0.##")" type="number" step="0.01" min="0" data-amount readonly="@percentageDiscount" />
+                                    </td>
+                                    <td>
+                                        <button type="button" class="row-remove" data-remove aria-label="Remove discount">×</button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <div class="discount-actions">
+                        <button type="button" class="add-row-button" data-add-row="discounts">＋ Apply Discount</button>
+
+                        @if (Model.DiscountSuggestions.Count > 0)
+                        {
+                            <details class="suggested-discount" data-suggested-discount hidden>
+                                <summary>
+                                    Suggested Discount Available
+                                    <span class="suggested-discount-badge">@Model.DiscountSuggestions.Count</span>
+                                </summary>
+                                <ul class="suggested-discount-list" data-suggestions>
+                                    @foreach (var suggestion in Model.DiscountSuggestions)
+                                    {
+                                        <li>
+                                            <button type="button"
+                                                    class="suggested-discount-apply"
+                                                    data-apply-suggestion
+                                                    data-description="@suggestion.Description"
+                                                    data-amount="@suggestion.Amount.ToString("0.##")"
+                                                    data-percentage="@suggestion.Percentage.ToString("0.####")">
+                                                <strong>@suggestion.Description</strong>
+                                                <span data-suggestion-rate>
+                                                    @suggestion.Percentage.ToString("P1").Replace(".0", string.Empty)
+                                                </span>
+                                                <span data-suggestion-amount>-$@suggestion.Amount.ToString("N2")</span>
+                                                <em>@suggestion.Reason</em>
+                                            </button>
+                                        </li>
+                                    }
+                                </ul>
+                            </details>
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <section class="request-form-panel prepare-quotation-totals">
+                <div class="request-form-section-title">
+                    <h2>Total</h2>
+                </div>
+                <div class="totals-stack">
+                    <div class="totals-row">
+                        <span>Subtotal:</span>
+                        <span class="numeric" data-subtotal>$@quotation.Subtotal.ToString("N2")</span>
+                    </div>
+                    <div class="totals-row">
+                        <span>Additional charges:</span>
+                        <span class="numeric" data-additional-total>$@quotation.AdditionalChargesTotal.ToString("N2")</span>
+                    </div>
+                    <div class="totals-row discount-row">
+                        <span>Discount:</span>
+                        <span class="numeric" data-discount-total>-$@quotation.DiscountTotal.ToString("N2")</span>
+                    </div>
+                    <div class="totals-row totals-final">
+                        <span>Total:</span>
+                        <span class="numeric" data-total>$@quotation.Total.ToString("N2")</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="prepare-quotation-actions prepare-quotation-actions-footer">
+            <button class="btn-secondary" type="submit" asp-page-handler="Cancel" formnovalidate>Cancel</button>
+            <button class="btn-secondary" type="submit" asp-page-handler="SaveDraft">Save Draft</button>
+            <button class="btn-primary" type="submit" asp-page-handler="Send">Send Quotation</button>
+        </div>
+    </form>
+
+    <script type="application/json" id="rate-schedule-data">@Html.Raw(rateScheduleJson)</script>
+    <script type="application/json" id="discount-suggestions-data">@Html.Raw(suggestionsJson)</script>
+</section>

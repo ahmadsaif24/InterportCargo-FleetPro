@@ -1,0 +1,87 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="home-hero">
+    <div class="home-hero-content">
+        <p class="eyebrow">Interport Cargo Portal</p>
+        <h1>Trusted specialists in cargo operations</h1>
+        <p class="hero-text">
+            A central platform for customers and staff to manage quotation requests,
+            cargo service updates, bookings and delivery information.
+        </p>
+
+        <div class="hero-actions">
+            <a class="btn-primary" asp-page="/CustomerLogin">Login</a>
+            <a class="btn-secondary" asp-page="/EmployeeLogin">Login as Staff</a>
+        </div>
+    </div>
+</section>
+
+<section class="about-panel">
+    <div class="about-text">
+        <p class="section-label">About us</p>
+        <h2>Supporting import and export cargo services</h2>
+        <p>
+            Interport Cargo Services supports customers with cargo handling, storage,
+            freight forwarding and customs-related operations.
+            This portal has been created to make quotation requests easier to submit,
+            review and manage.
+        </p>
+        <p>
+            Customers can use the portal to begin the quotation process, while staff can
+            access the information needed to review and process requests more efficiently.
+        </p>
+    </div>
+
+    <div class="register-box">
+        <h3>Interested in using the portal?</h3>
+        <p>
+            Register as a customer to start submitting quotation requests online.
+        </p>
+        <a class="btn-primary full-width" asp-page="/Register">Click here to Register</a>
+    </div>
+</section>
+
+<section class="portal-section">
+    <div class="section-heading">
+        <p class="section-label">Portal features</p>
+        <h2>Navigate key system functions</h2>
+    </div>
+
+    <div class="portal-grid">
+        <article class="portal-card">
+            <span class="material-symbols-outlined card-icon">request_quote</span>
+            <h3>Quotation Requests</h3>
+            <p>
+                Submit and track quotation requests for cargo services.
+            </p>
+        </article>
+
+        <article class="portal-card muted">
+            <span class="material-symbols-outlined card-icon">calendar_today</span>
+            <h3>Bookings</h3>
+            <p>
+                Create and manage confirmed cargo bookings after quotation approval.
+            </p>
+        </article>
+
+        <article class="portal-card muted">
+            <span class="material-symbols-outlined card-icon">local_shipping</span>
+            <h3>Deliveries</h3>
+            <p>
+                Track delivery activities and view updates related to cargo movement.
+            </p>
+        </article>
+
+        <article class="portal-card">
+            <span class="material-symbols-outlined card-icon">notifications</span>
+            <h3>Notifications</h3>
+            <p>
+                View quotation progress, system updates and important alerts.
+            </p>
+        </article>
+    </div>
+</section>

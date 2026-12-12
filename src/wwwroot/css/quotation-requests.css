@@ -1,0 +1,183 @@
+/* Customer quotation requests page */
+
+.quotation-requests-page .overview-header h1,
+.quotation-requests-header h1 {
+    color: #123460;
+}
+
+.quotation-requests-page .section-label {
+    color: #4f5663;
+}
+
+.quotation-requests-page-panel {
+    width: 100%;
+}
+
+.quotation-table-toolbar {
+    padding: 22px 28px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.status-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-filter-form label {
+    color: #123460;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.status-filter-form select {
+    min-width: 150px;
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #111827;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.status-filter-form select:focus {
+    border-color: #f9a533;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(249, 165, 51, .18);
+}
+
+.quotation-requests-page .clean-dashboard-table th {
+    color: #123460;
+    font-size: 14px;
+    font-weight: 900;
+    background: #ffffff;
+}
+
+.quotation-requests-page .clean-dashboard-table td {
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.quotation-requests-page .quotation-requests-table {
+    min-width: 680px;
+}
+
+.quotation-requests-page .quotation-requests-table th,
+.quotation-requests-page .quotation-requests-table td {
+    white-space: nowrap;
+}
+
+.quotation-requests-page .quotation-requests-table th:nth-child(1),
+.quotation-requests-page .quotation-requests-table td:nth-child(1) {
+    width: 28%;
+}
+
+.quotation-requests-page .quotation-requests-table th:nth-child(2),
+.quotation-requests-page .quotation-requests-table td:nth-child(2) {
+    width: 22%;
+}
+
+.quotation-requests-page .quotation-requests-table th:nth-child(3),
+.quotation-requests-page .quotation-requests-table td:nth-child(3) {
+    width: 32%;
+}
+
+.quotation-requests-page .quotation-requests-table th:nth-child(4),
+.quotation-requests-page .quotation-requests-table td:nth-child(4) {
+    width: 18%;
+    text-align: center;
+}
+
+.quotation-requests-page .dashboard-status.not-submitted {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.quotation-requests-page .dashboard-status.pending,
+.quotation-requests-page .dashboard-status.request-pending-approval,
+.quotation-requests-page .dashboard-status.pending-approval {
+    background: #d2d2d2;
+    color: #444750;
+}
+
+.quotation-requests-page .dashboard-status.accepted {
+    background: #9be7ae;
+    color: #1b6840;
+}
+
+.quotation-requests-page .dashboard-status.rejected {
+    background: #ff9094;
+    color: #652020;
+}
+
+.table-icon-action {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e4e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #123460;
+    text-decoration: none;
+    transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+}
+
+.table-icon-action:hover,
+.table-icon-action:focus-visible {
+    border-color: #f9a533;
+    background: rgba(249, 165, 51, .12);
+    color: #123460;
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.table-icon-action .material-symbols-outlined {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.quotations-style-pagination {
+    padding: 16px 28px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    color: #4f5663;
+    font-size: 14px;
+}
+
+.quotations-style-pagination a,
+.quotations-style-pagination .pagination-disabled {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d8dee8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #4f5663;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.quotations-style-pagination a:hover,
+.quotations-style-pagination a:focus-visible {
+    border-color: #f9a533;
+    color: #123460;
+    outline: none;
+}
+
+.quotations-style-pagination .pagination-disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.quotations-style-pagination .material-symbols-outlined {
+    font-size: 20px;
+}

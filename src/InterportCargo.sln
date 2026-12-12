@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11716.220
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterportCargo", "InterportCargo.csproj", "{C8CF298A-7891-88D2-F85C-1878B1CAF415}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterportCargoTest", "InterportCargoTest\InterportCargoTest.csproj", "{28532200-9A87-47E1-A2E8-E72FEC3C4614}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C8CF298A-7891-88D2-F85C-1878B1CAF415}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8CF298A-7891-88D2-F85C-1878B1CAF415}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8CF298A-7891-88D2-F85C-1878B1CAF415}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8CF298A-7891-88D2-F85C-1878B1CAF415}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28532200-9A87-47E1-A2E8-E72FEC3C4614}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28532200-9A87-47E1-A2E8-E72FEC3C4614}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28532200-9A87-47E1-A2E8-E72FEC3C4614}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28532200-9A87-47E1-A2E8-E72FEC3C4614}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7ADA71EE-F00F-4E17-8351-41C964A45594}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,134 @@
+@page
+@using InterportCargo.BusinessLogic.Entities
+@model InterportCargo.Pages.QuotationsModel
+@{
+    ViewData["Title"] = "Quotations";
+
+    string StatusCssClass(QuotationStatus s) => s switch
+    {
+        QuotationStatus.Accepted => "status-badge status-accepted",
+        QuotationStatus.Rejected => "status-badge status-rejected",
+        QuotationStatus.Draft => "status-badge status-draft",
+        _ => "status-badge status-pending"
+    };
+
+    string CustomerDisplay(Customer? c)
+    {
+        if (c is null) return "—";
+        if (!string.IsNullOrWhiteSpace(c.CompanyName)) return c.CompanyName!;
+        return $"{c.FirstName} {c.FamilyName}".Trim();
+    }
+}
+
+<section class="dashboard-page">
+    <div class="dashboard-header">
+        <div>
+            <p class="section-label">Staff portal</p>
+            <h1>Quotations Dashboard</h1>
+            <p>
+                All quotations sent by the company. Filter by status to focus on what needs attention.
+            </p>
+        </div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="table-toolbar">
+            <form method="get" class="filter-form">
+                <label for="status">Status</label>
+                <select id="status" name="status" onchange="this.form.submit()">
+                    <option value="">All</option>
+                    <option value="@QuotationStatus.Draft" selected="@(Model.Status == QuotationStatus.Draft)">Draft</option>
+                    <option value="@QuotationStatus.Pending" selected="@(Model.Status == QuotationStatus.Pending)">Pending</option>
+                    <option value="@QuotationStatus.Accepted" selected="@(Model.Status == QuotationStatus.Accepted)">Accepted</option>
+                    <option value="@QuotationStatus.Rejected" selected="@(Model.Status == QuotationStatus.Rejected)">Rejected</option>
+                </select>
+                <noscript><button type="submit">Apply</button></noscript>
+            </form>
+        </div>
+
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Quotation Number</th>
+                    <th>Client Name</th>
+                    <th>Date Issued</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Items.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" class="empty-table-message">
+                            No quotations found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var q in Model.Items)
+                    {
+                        <tr>
+                            <td>@q.QuotationNumber</td>
+                            <td>@CustomerDisplay(q.Customer)</td>
+                            <td>@q.DateIssued.ToString("dd/MM/yy")</td>
+                            <td><span class="@StatusCssClass(q.Status)">@q.Status</span></td>
+                            <td>
+                                @if (q.Status == QuotationStatus.Draft)
+                                {
+                                    <a class="table-icon-action"
+                                       asp-page="/PrepareQuotation"
+                                       asp-route-id="@q.Id"
+                                       aria-label="Edit quotation @q.QuotationNumber">
+                                        <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="table-icon-action"
+                                       asp-page="/QuotationDetail"
+                                       asp-route-id="@q.Id"
+                                       aria-label="View quotation @q.QuotationNumber">
+                                        <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+
+        @if (Model.TotalCount > 0)
+        {
+            <div class="pagination-footer">
+                <span>@Model.RangeStart&ndash;@Model.RangeEnd of @Model.TotalCount</span>
+
+                @if (Model.CurrentPage > 1)
+                {
+                    <a asp-page="/Quotations"
+                       asp-route-status="@Model.Status"
+                       asp-route-p="@(Model.CurrentPage - 1)"
+                       aria-label="Previous page">&lsaquo;</a>
+                }
+                else
+                {
+                    <span class="page-disabled" aria-hidden="true">&lsaquo;</span>
+                }
+
+                @if (Model.CurrentPage < Model.TotalPages)
+                {
+                    <a asp-page="/Quotations"
+                       asp-route-status="@Model.Status"
+                       asp-route-p="@(Model.CurrentPage + 1)"
+                       aria-label="Next page">&rsaquo;</a>
+                }
+                else
+                {
+                    <span class="page-disabled" aria-hidden="true">&rsaquo;</span>
+                }
+            </div>
+        }
+    </div>
+</section>

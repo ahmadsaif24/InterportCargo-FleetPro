@@ -1,0 +1,282 @@
+@page "{id:int}"
+@using InterportCargo.BusinessLogic.Entities
+@using InterportCargo.BusinessLogic.Utils
+@model InterportCargo.Pages.CustomerQuotationDetailModel
+
+<link rel="stylesheet" href="~/css/quotation-detail.css" asp-append-version="true" />
+
+@{
+    ViewData["Title"] = "Quotation Detail";
+    var quotation = Model.Quotation!;
+    var request = quotation.QuotationRequest;
+    var canRespond = quotation.Status == QuotationStatus.Pending;
+
+    var rateScheduleGroups = new List<(int Count, string Label, IList<(string Description, decimal UnitPrice)> Rows)>();
+    if (quotation.TwentyFootCount > 0)
+    {
+        rateScheduleGroups.Add((quotation.TwentyFootCount, "20ft", RateSchedule.GetCharges(ContainerType.TwentyFoot).ToList()));
+    }
+    if (quotation.FortyFootCount > 0)
+    {
+        rateScheduleGroups.Add((quotation.FortyFootCount, "40ft", RateSchedule.GetCharges(ContainerType.FortyFoot).ToList()));
+    }
+    var rateScheduleTotal = RateSchedule.ComputeSubtotal(quotation.TwentyFootCount, quotation.FortyFootCount);
+    var containerTotal = rateScheduleTotal + quotation.GstAmount;
+    var runningAfterAdditional = quotation.Subtotal + quotation.AdditionalChargesTotal;
+
+    string ContainerMix(int twenty, int forty)
+    {
+        var parts = new List<string>();
+        if (twenty > 0) parts.Add($"{twenty} × 20ft");
+        if (forty > 0) parts.Add($"{forty} × 40ft");
+        return parts.Count == 0 ? "—" : string.Join(" + ", parts);
+    }
+}
+
+<section class="quotation-detail-page">
+    @if (TempData["SuccessMessage"] is string success)
+    {
+        <div class="quotation-detail-banner">@success</div>
+    }
+
+    <header class="quotation-detail-header">
+        <h1>Quotation</h1>
+        <p class="quotation-number">@quotation.QuotationNumber</p>
+    </header>
+
+    @if (quotation.Status == QuotationStatus.Accepted)
+    {
+        <div class="quotation-detail-banner">
+            You accepted this quotation@(quotation.RespondedAt.HasValue ? $" on {quotation.RespondedAt.Value:dd/MM/yy}" : string.Empty).
+            @if (!string.IsNullOrWhiteSpace(quotation.CustomerResponseMessage))
+            {
+                <span> Your note: @quotation.CustomerResponseMessage</span>
+            }
+        </div>
+    }
+    else if (quotation.Status == QuotationStatus.Rejected)
+    {
+        <section class="customer-message-card quotation-request-message">
+            <div>
+                <strong>You rejected this quotation@(quotation.RespondedAt.HasValue ? $" on {quotation.RespondedAt.Value:dd/MM/yy}" : string.Empty)</strong>
+                @if (!string.IsNullOrWhiteSpace(quotation.CustomerResponseMessage))
+                {
+                    <p>@quotation.CustomerResponseMessage</p>
+                }
+            </div>
+        </section>
+    }
+
+    <div class="quotation-detail-grid">
+        <aside class="job-details-card">
+            <h2>Job Details</h2>
+            <ul class="job-details-list">
+                @if (request is not null)
+                {
+                    <li><strong>Source Location:</strong> @request.SourceLocation</li>
+                    <li><strong>Destination Location:</strong> @request.DestinationLocation</li>
+                    <li><strong>Number of Containers:</strong> @request.NumberOfContainers</li>
+                }
+                <li><strong>Container Allocation:</strong> @ContainerMix(quotation.TwentyFootCount, quotation.FortyFootCount)</li>
+                @if (request is not null)
+                {
+                    <li><strong>Job Type:</strong> @StaffQuotationRequestDetailModel.GetNatureOfJob(request)</li>
+                    <li><strong>Special Requirements:</strong> @(string.IsNullOrWhiteSpace(request.SpecialRequirements) ? "—" : request.SpecialRequirements)</li>
+                }
+            </ul>
+            <p class="booking-note">*Accepting this quotation will generate a booking request</p>
+
+            <div class="job-details-footer">
+                <a class="job-details-back" asp-page="/CustomerQuotations">← Back to quotations</a>
+            </div>
+        </aside>
+
+        <article class="charges-card">
+            <table class="charges-table">
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th class="numeric">Qty</th>
+                        <th class="numeric">Rate</th>
+                        <th class="numeric">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (rateScheduleGroups.Count > 0)
+                    {
+                        var totalContainers = quotation.TwentyFootCount + quotation.FortyFootCount;
+                        <tr class="container-charges-row" data-container-toggle role="button" tabindex="0" aria-expanded="false">
+                            <td>
+                                <span class="container-charges-chevron" aria-hidden="true">▸</span>
+                                <span>Container Charges <em>(incl. 10% GST)</em></span>
+                                <div class="container-mix-detail">@ContainerMix(quotation.TwentyFootCount, quotation.FortyFootCount)</div>
+                            </td>
+                            <td class="numeric">@totalContainers</td>
+                            <td class="numeric">—</td>
+                            <td class="numeric">$@containerTotal.ToString("N2")</td>
+                        </tr>
+                        <tr class="container-detail-row" data-container-detail hidden>
+                            <td colspan="4">
+                                @foreach (var group in rateScheduleGroups)
+                                {
+                                    var groupTotal = group.Rows.Sum(r => r.UnitPrice) * group.Count;
+                                    <div class="container-charges-group">
+                                        <h4>@group.Count × @group.Label container@(group.Count == 1 ? string.Empty : "s")</h4>
+                                        <table class="container-charges-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Charge</th>
+                                                    <th class="numeric">Qty</th>
+                                                    <th class="numeric">Rate</th>
+                                                    <th class="numeric">Total</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach (var row in group.Rows)
+                                                {
+                                                    <tr>
+                                                        <td>@row.Description</td>
+                                                        <td class="numeric">@group.Count</td>
+                                                        <td class="numeric">$@row.UnitPrice.ToString("N2")</td>
+                                                        <td class="numeric">$@((row.UnitPrice * group.Count).ToString("N2"))</td>
+                                                    </tr>
+                                                }
+                                                <tr class="container-charges-group-total">
+                                                    <td colspan="3" class="numeric">Subtotal (@group.Count × @group.Label)</td>
+                                                    <td class="numeric">$@groupTotal.ToString("N2")</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                                <div class="container-charges-summary">
+                                    <div><span>Container charges subtotal</span><span class="numeric">$@rateScheduleTotal.ToString("N2")</span></div>
+                                    <div><span>GST (10%)</span><span class="numeric">$@quotation.GstAmount.ToString("N2")</span></div>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var item in quotation.LineItems)
+                    {
+                        <tr>
+                            <td>@item.Description</td>
+                            <td class="numeric">@item.Quantity</td>
+                            <td class="numeric">$@item.UnitPrice.ToString("N2")</td>
+                            <td class="numeric">$@item.LineTotal.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="charges-subtotal">
+                <span>Subtotal:</span>
+                <strong>$@quotation.Subtotal.ToString("N2")</strong>
+            </div>
+
+            @if (quotation.AdditionalCharges.Count > 0)
+            {
+                <section class="charges-block">
+                    <h3 class="charges-block-title">Additional Charges</h3>
+                    @foreach (var charge in quotation.AdditionalCharges)
+                    {
+                        <div class="charges-block-row">
+                            <span>@charge.Description</span>
+                            <span class="numeric">$@charge.Amount.ToString("N0")</span>
+                        </div>
+                    }
+                    <div class="charges-block-running">
+                        <span class="numeric">$@runningAfterAdditional.ToString("N0")</span>
+                    </div>
+                </section>
+            }
+
+            @if (quotation.Discounts.Count > 0)
+            {
+                <section class="charges-block">
+                    <h3 class="charges-block-title">Discounts</h3>
+                    @foreach (var discount in quotation.Discounts)
+                    {
+                        <div class="charges-block-row">
+                            <span>@discount.Description</span>
+                            <span class="numeric discount-amount">-$@discount.Amount.ToString("N0")</span>
+                        </div>
+                    }
+                </section>
+            }
+
+            <div class="charges-total">
+                Total: $@quotation.Total.ToString("N2")
+            </div>
+        </article>
+    </div>
+
+    @if (canRespond)
+    {
+        <form method="post" class="quotation-request-form customer-response-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <section class="request-form-panel review-decision-panel">
+                <div class="request-form-section-title">
+                    <h2>Respond to Quotation</h2>
+                </div>
+
+                <p class="review-decision-help">
+                    Accept to proceed with this quotation, or reject and tell the quotation officer why.
+                </p>
+
+                <div class="request-form-field">
+                    <label asp-for="ResponseMessage">Message to quotation officer</label>
+                    <textarea asp-for="ResponseMessage" placeholder="Required when rejecting. Optional when accepting."></textarea>
+                    <span asp-validation-for="ResponseMessage" class="text-danger"></span>
+                </div>
+            </section>
+
+            <div class="quotation-request-actions">
+                <a class="btn-secondary" asp-page="/CustomerQuotations">Cancel</a>
+
+                <button class="btn-secondary" type="submit" asp-page-handler="Reject">
+                    Reject Quotation
+                </button>
+
+                <button class="btn-primary" type="submit" asp-page-handler="Accept">
+                    Accept Quotation
+                </button>
+            </div>
+        </form>
+    }
+</section>
+
+<script>
+    (function () {
+        const toggle = document.querySelector('[data-container-toggle]');
+        const detail = document.querySelector('[data-container-detail]');
+        if (!toggle || !detail) return;
+
+        function setExpanded(open) {
+            if (open) {
+                detail.removeAttribute('hidden');
+                toggle.setAttribute('aria-expanded', 'true');
+                toggle.classList.add('is-open');
+            } else {
+                detail.setAttribute('hidden', 'hidden');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.classList.remove('is-open');
+            }
+        }
+
+        toggle.addEventListener('click', function () {
+            setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+
+        toggle.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                setExpanded(toggle.getAttribute('aria-expanded') !== 'true');
+            }
+        });
+    })();
+</script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

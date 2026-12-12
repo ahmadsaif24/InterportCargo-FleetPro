@@ -1,0 +1,137 @@
+@page "{id:int}"
+@model InterportCargo.Pages.StaffQuotationRequestDetailModel
+@{
+    ViewData["Title"] = "Review Quotation Request";
+    var request = Model.QuotationRequest;
+}
+
+@if (request is not null)
+{
+    <section class="dashboard-page new-quotation-request-page staff-review-page">
+        <header class="overview-header quotation-request-form-header">
+            <div>
+                <p class="section-label">Quotation officer</p>
+                <h1>Review Quotation Request</h1>
+                <p>
+                    Check the submitted details before accepting or rejecting the quotation request.
+                </p>
+            </div>
+
+            <span class="dashboard-status @StaffQuotationRequestDetailModel.GetStatusCssClass(request.Status)">
+                @StaffQuotationRequestDetailModel.GetStatusLabel(request.Status)
+            </span>
+        </header>
+
+        <form method="post" class="quotation-request-form">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <section class="request-form-panel">
+                <div class="request-form-section-title">
+                    <h2>Customer Details</h2>
+                </div>
+
+                <div class="request-form-grid request-form-grid-four">
+                    <div class="request-form-field">
+                        <label>Request ID</label>
+                        <input value="@request.RequestID" readonly />
+                    </div>
+
+                    <div class="request-form-field">
+                        <label>Name</label>
+                        <input value="@($"{request.Customer.FirstName} {request.Customer.FamilyName}".Trim())" readonly />
+                    </div>
+
+                    <div class="request-form-field">
+                        <label>Company</label>
+                        <input value="@request.Customer.CompanyName" readonly />
+                    </div>
+
+                    <div class="request-form-field">
+                        <label>Email</label>
+                        <input value="@request.Customer.Email" readonly />
+                    </div>
+                </div>
+            </section>
+
+            <div class="request-form-two-column">
+                <section class="request-form-panel">
+                    <div class="request-form-section-title">
+                        <h2>Logistics Details</h2>
+                    </div>
+
+                    <div class="request-form-stack">
+                        <div class="request-form-field">
+                            <label>Source Location</label>
+                            <input value="@request.SourceLocation" readonly />
+                        </div>
+
+                        <div class="request-form-field">
+                            <label>Destination Location</label>
+                            <input value="@request.DestinationLocation" readonly />
+                        </div>
+
+                        <div class="request-form-field">
+                            <label>Nature of job</label>
+                            <input value="@StaffQuotationRequestDetailModel.GetNatureOfJob(request)" readonly />
+                        </div>
+                    </div>
+                </section>
+
+                <section class="request-form-panel">
+                    <div class="request-form-section-title">
+                        <h2>Cargo Details</h2>
+                    </div>
+
+                    <div class="request-form-stack">
+                        <div class="request-form-field">
+                            <label>Number of containers</label>
+                            <input value="@request.NumberOfContainers" readonly />
+                        </div>
+
+                        <div class="request-form-field">
+                            <label>Nature of package</label>
+                            <input value="@request.PackageNature" readonly />
+                        </div>
+
+                        <div class="request-form-field">
+                            <label>Special Requirements</label>
+                            <textarea readonly>@request.SpecialRequirements</textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="request-form-panel review-decision-panel">
+                <div class="request-form-section-title">
+                    <h2>Review Decision</h2>
+                </div>
+
+                <p class="review-decision-help">
+                    Accepting opens a Prepare Quotation form where you choose the container type and build the line items.
+                </p>
+
+                <div class="request-form-field">
+                    <label asp-for="RejectionMessage">Customer rejection message</label>
+                    <textarea asp-for="RejectionMessage" placeholder="Explain what details are missing or invalid."></textarea>
+                    <span asp-validation-for="RejectionMessage" class="text-danger"></span>
+                </div>
+            </section>
+
+            <div class="quotation-request-actions">
+                <a class="btn-secondary" asp-page="/StaffDashboard">Cancel</a>
+
+                <button class="btn-secondary" type="submit" asp-page-handler="Reject">
+                    Reject Request
+                </button>
+
+                <button class="btn-primary" type="submit" asp-page-handler="Accept">
+                    Accept Request
+                </button>
+            </div>
+        </form>
+    </section>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

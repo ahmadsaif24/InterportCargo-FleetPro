@@ -1,0 +1,149 @@
+﻿@{
+    // var activeSection = Context.Request.Query["section"].ToString();
+    var currentPath = Context.Request.Path.Value?.ToLower() ?? "";
+
+
+    // if (string.IsNullOrWhiteSpace(activeSection))
+    // {
+    //     activeSection = "dashboard";
+    // }
+    var userRole = Context.Session.GetString("UserRole");
+
+    var isCustomerLoggedIn = userRole == "Customer";
+    var isStaffLoggedIn = userRole != null && !isCustomerLoggedIn;
+    var isLoggedIn = isCustomerLoggedIn || isStaffLoggedIn;
+
+    var customerName = Context.Session.GetString("CustomerName");
+    var staffName = Context.Session.GetString("StaffName");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Interport Cargo</title>
+    <link rel="icon" type="image/x-icon" href="~/interport-favicon.ico" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/quotation-requests.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/quotation-request-form.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+
+<body>
+    <div class="app-shell">
+        @if (isLoggedIn)
+        {
+            <aside class="sidebar">
+                @if (isCustomerLoggedIn)
+                {
+                    <a class="logo" asp-page="/CustomerDashboard" aria-label="Customer dashboard">
+                        <span>INTERPORT</span>
+                    </a>
+                }
+                else if (isStaffLoggedIn)
+                {
+                    <a class="logo" asp-page="/StaffDashboard" aria-label="Staff dashboard">
+                        <span>INTERPORT</span>
+                    </a>
+                }
+
+                <nav class="side-nav">
+                    @if (isCustomerLoggedIn)
+                    {
+                        <a asp-page="/CustomerDashboard"
+                               class="@(currentPath.Contains("customerdashboard") ? "active" : "")"
+                               aria-label="Dashboard">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a asp-page="/CustomerQuotations"
+                               class="@(currentPath.Contains("customerquotations") ? "active" : "")"
+                               aria-label="Quotations">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">request_quote</span>
+                            <span>Quotations</span>
+                        </a>
+
+                        <a asp-page="/Notifications"
+                               class="@(currentPath.Contains("notifications") ? "active" : "")"
+                               aria-label="Notifications">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">notifications</span>
+                            <span>Notifications</span>
+                        </a>
+                    }
+
+                    @if (isStaffLoggedIn)
+                    {
+                        <a asp-page="/StaffDashboard"
+                               class="@(currentPath.Contains("staffdashboard") ? "active" : "")"
+                               aria-label="Dashboard">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">dashboard</span>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a asp-page="/Quotations"
+                               class="@(currentPath.Contains("quotations") ? "active" : "")"
+                               aria-label="Quotations">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">request_quote</span>
+                            <span>Quotations</span>
+                        </a>
+
+                        <a asp-page="/Notifications"
+                               class="@(currentPath.Contains("notifications") ? "active" : "")"
+                               aria-label="Notifications">
+                            <span class="material-symbols-outlined nav-icon" aria-hidden="true">notifications</span>
+                            <span>Notifications</span>
+                        </a>
+                    }
+                </nav>
+
+                <a class="logout" asp-page="/Logout" aria-label="Logout">
+                    <div class="logout-circle"></div>
+                    <span>Logout</span>
+                </a>
+            </aside>
+        }
+
+        <main class="main-area">
+            @* <header class="topbar">
+            </header> *@
+
+            <section class="page-content">
+                @if (!isLoggedIn)
+                {
+                    <header class="public-header-simple">
+                        <a class="brand-logo-simple" asp-page="/Index" aria-label="Interport home">
+                            <span>INTERPORT</span>
+                        </a>
+
+                        <div class="public-address">
+                            <span class="material-symbols-outlined">location_on</span>
+                            <span>Brisbane, Queensland</span>
+                        </div>
+
+                        <div class="public-socials" aria-label="Social media links">
+                            <a href="https://www.facebook.com/interportcargoservices" aria-label="Facebook">
+                                <i class="fa-brands fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/interportcargo" aria-label="Instagram">
+                                <i class="fa-brands fa-instagram"></i>
+                            </a>
+                            <a href="https://au.linkedin.com/company/interport-cargo-services-pty-ltd" aria-label="LinkedIn">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </header>
+                }
+                @RenderBody()
+            </section>
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

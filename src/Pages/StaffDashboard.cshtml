@@ -1,0 +1,172 @@
+﻿@page
+@model InterportCargo.Pages.StaffDashboardModel
+@{
+   ViewData["Title"] = "Staff Dashboard";
+}
+
+
+
+
+<section class="staff-dashboard-page">
+   <header class="staff-dashboard-header">
+       <h1>Staff Quotation Request Dashboard</h1>
+   </header>
+
+
+    <section class="quotation-requests-panel" aria-labelledby="quotation-requests-title">
+       <div class="quotation-requests-titlebar">
+           <h2 id="quotation-requests-title">Quotation Requests</h2>
+       </div>
+
+       @if (TempData["SuccessMessage"] is string successMessage)
+       {
+           <div id="successMessage" class="success-message staff-success-message">
+               @successMessage
+           </div>
+       }
+
+
+       <div class="quotation-tabs" role="tablist" aria-label="Quotation request status filters">
+           <button class="quotation-tab active" id="pending-tab" type="button" role="tab" aria-controls="pending-panel" aria-selected="true" data-tab-target="pending-panel">Pending Validation (@Model.PendingValidationCount)</button>
+           <button class="quotation-tab" id="clarification-tab" type="button" role="tab" aria-controls="clarification-panel" aria-selected="false" data-tab-target="clarification-panel">Rejected (@Model.ClarificationCount)</button>
+           <button class="quotation-tab" id="accepted-tab" type="button" role="tab" aria-controls="accepted-panel" aria-selected="false" data-tab-target="accepted-panel">Accepted (@Model.AcceptedCount)</button>
+       </div>
+
+
+       <div class="quotation-table-wrap quotation-tab-panel active" id="pending-panel" role="tabpanel" aria-labelledby="pending-tab">
+           <table class="quotation-requests-table">
+               <thead>
+                   <tr>
+                       <th>Quotation Request ID</th>
+                       <th>Customer</th>
+                       <th>Company</th>
+                       <th>Status</th>
+                       <th>Action</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   @foreach (var request in Model.PendingValidationRequests)
+                   {
+                       <tr>
+                           <td>@request.QuotationRequestId</td>
+                           <td>@request.CustomerName</td>
+                           <td>@request.CompanyName</td>
+                           <td><span class="status-pill">@request.Status</span></td>
+                           <td>
+                               <a class="table-action-button" asp-page="/StaffQuotationRequestDetail" asp-route-id="@request.Id">
+                                   Validate
+                               </a>
+                           </td>
+                       </tr>
+                   }
+                   @if (!Model.PendingValidationRequests.Any())
+                   {
+                       <tr>
+                           <td colspan="5" class="empty-table-message">No pending quotation requests found.</td>
+                       </tr>
+                   }
+               </tbody>
+           </table>
+       </div>
+
+
+       <div class="quotation-table-wrap quotation-tab-panel" id="clarification-panel" role="tabpanel" aria-labelledby="clarification-tab" hidden>
+           <table class="quotation-requests-table">
+               <thead>
+                   <tr>
+                       <th>Quotation Request ID</th>
+                       <th>Customer</th>
+                       <th>Company</th>
+                       <th>Status</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   @foreach (var request in Model.ClarificationRequests)
+                   {
+                       <tr>
+                           <td>@request.QuotationRequestId</td>
+                           <td>@request.CustomerName</td>
+                           <td>@request.CompanyName</td>
+                           <td><span class="status-pill rejected">@request.Status</span></td>
+                       </tr>
+                   }
+                   @if (!Model.ClarificationRequests.Any())
+                   {
+                       <tr>
+                           <td colspan="4" class="empty-table-message">No rejected quotation requests found.</td>
+                       </tr>
+                   }
+               </tbody>
+           </table>
+       </div>
+
+
+       <div class="quotation-table-wrap quotation-tab-panel" id="accepted-panel" role="tabpanel" aria-labelledby="accepted-tab" hidden>
+           <table class="quotation-requests-table">
+               <thead>
+                   <tr>
+                       <th>Quotation Request ID</th>
+                       <th>Customer</th>
+                       <th>Company</th>
+                       <th>Status</th>
+                       <th>Quote ID</th>
+                   </tr>
+               </thead>
+               <tbody>
+                   @foreach (var request in Model.AcceptedRequests)
+                   {
+                       <tr>
+                           <td>@request.QuotationRequestId</td>
+                           <td>@request.CustomerName</td>
+                           <td>@request.CompanyName</td>
+                           <td><span class="status-pill accepted">@request.Status</span></td>
+                           <td>@request.QuoteId</td>
+                       </tr>
+                   }
+                   @if (!Model.AcceptedRequests.Any())
+                   {
+                       <tr>
+                           <td colspan="5" class="empty-table-message">No accepted quotation requests found.</td>
+                       </tr>
+                   }
+               </tbody>
+           </table>
+       </div>
+   </section>
+</section>
+
+
+<script>
+   document.querySelectorAll("[data-tab-target]").forEach(function (tab) {
+       tab.addEventListener("click", function () {
+           const targetId = tab.getAttribute("data-tab-target");
+
+
+           document.querySelectorAll("[data-tab-target]").forEach(function (button) {
+               const isActive = button === tab;
+               button.classList.toggle("active", isActive);
+               button.setAttribute("aria-selected", isActive.toString());
+           });
+
+
+           document.querySelectorAll(".quotation-tab-panel").forEach(function (panel) {
+               const isActive = panel.id === targetId;
+               panel.classList.toggle("active", isActive);
+               panel.hidden = !isActive;
+           });
+       });
+   });
+
+   setTimeout(function () {
+       const message = document.getElementById("successMessage");
+
+       if (message) {
+           message.style.transition = "opacity 0.4s ease";
+           message.style.opacity = "0";
+
+           setTimeout(function () {
+               message.remove();
+           }, 400);
+       }
+   }, 3000);
+</script>

@@ -1,0 +1,324 @@
+﻿@page
+@model InterportCargo.Pages.CustomerDashboardModel
+@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<section class="dashboard-page customer-overview">
+    <header class="overview-header">
+        <div>
+            <p class="section-label">Customer portal</p>
+            <h1>Dashboard Overview</h1>
+            <p>
+                Welcome back, @Model.CustomerName. Track quotation requests, bookings and deliveries from one place.
+            </p>
+        </div>
+    </header>
+
+    <section class="overview-metrics" aria-label="Dashboard summary">
+        @foreach (var metric in Model.Metrics)
+        {
+            <article class="metric-card">
+                <span class="metric-icon material-symbols-outlined" data-symbol="@metric.Icon" aria-hidden="true"></span>
+                <div>
+                    <p>@metric.Label</p>
+                    <strong>@metric.Value</strong>
+
+                    @if (metric.Label == "Quotation requests")
+                    {
+                        <small>@Model.PendingApprovalRequestCount awaiting approval</small>
+                    }
+                    else if (metric.Label == "Quotations")
+                    {
+                        <small>Accepted requests converted to quotes</small>
+                    }
+                    else if (metric.Label == "Active bookings")
+                    {
+                        <small>2 processing this week</small>
+                    }
+                    else if (metric.Label == "Deliveries")
+                    {
+                        <small>1 currently in progress</small>
+                    }
+
+                    @if (metric.Label == "Quotation requests")
+                    {
+                        <a class="metric-card-action" asp-page="/QuotationRequests">
+                            @metric.ActionLabel
+                        </a>
+                    }
+                    else if (metric.Label == "Quotations")
+                    {
+                        <a class="metric-card-action" asp-page="/CustomerQuotations">
+                            @metric.ActionLabel
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="metric-card-action" type="button">@metric.ActionLabel</button>
+                    }
+                </div>
+            </article>
+        }
+    </section>
+
+    @if (Model.RejectedRequestMessages.Any())
+    {
+        <section class="customer-message-list" aria-label="Quotation request messages">
+            @foreach (var message in Model.RejectedRequestMessages)
+            {
+                <article class="customer-message-card">
+                    <div>
+                        <strong>Quotation request @message.RequestId was rejected</strong>
+                        <p>@message.Message</p>
+                        <small>@message.Date</small>
+                    </div>
+
+                    <a class="metric-card-action"
+                       asp-page="/NewQuotationRequest"
+                       asp-route-id="@message.Id"
+                       asp-route-mode="view">
+                        View request
+                    </a>
+                </article>
+            }
+        </section>
+    }
+
+    <section class="overview-grid dashboard-overview-layout">
+        <article class="overview-panel overview-panel-requests">
+            <div class="panel-heading">
+                <div>
+                    <h2>Quotation Requests</h2>
+                    <p>Recent customer requests awaiting review, clarification or conversion.</p>
+                </div>
+
+                <div class="panel-tools" aria-label="Quotation request table tools">
+                    <button type="button" aria-label="Filter quotation requests">
+                        <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+                    </button>
+                    <button type="button" aria-label="Print quotation requests">
+                        <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                    </button>
+                    <button type="button" aria-label="Download quotation requests">
+                        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                    </button>
+                    <a asp-page="/QuotationRequests" aria-label="Open all quotation requests">
+                        <span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table aligned-action-table">
+                    <colgroup>
+                        <col class="overview-col-id" />
+                        <col class="overview-col-secondary" />
+                        <col class="overview-col-status" />
+                        <col class="overview-col-action" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var request in Model.RecentQuotationRequests)
+                        {
+                            <tr>
+                                <td>@request.RequestId</td>
+                                <td>@request.Date</td>
+                                <td>
+                                    <span class="dashboard-status @CustomerDashboardModel.GetQuotationRequestStatusCssClass(request.Status)">
+                                        @CustomerDashboardModel.GetQuotationRequestStatusLabel(request.Status)
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (request.Status == InterportCargo.BusinessLogic.Entities.QuotationRequestStatus.NotSubmitted)
+                                    {
+                                        <a class="table-icon-action"
+                                               asp-page="/NewQuotationRequest"
+                                               asp-route-id="@request.Id"
+                                               asp-route-mode="edit"
+                                               aria-label="Edit quotation request @request.RequestId">
+                                            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a class="table-icon-action"
+                                               asp-page="/NewQuotationRequest"
+                                               asp-route-id="@request.Id"
+                                               asp-route-mode="view"
+                                               aria-label="View quotation request @request.RequestId">
+                                            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                                        </a>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="overview-panel overview-panel-activity">
+            <div class="panel-heading">
+                <div>
+                    <h2>Activity</h2>
+                    <p>Latest customer portal updates.</p>
+                </div>
+            </div>
+
+            <div class="activity-list">
+                <div class="activity-item">
+                    <span class="activity-dot" aria-hidden="true"></span>
+                    <div>
+                        <p>Quotation QR342981 was sent for review</p>
+                        <small>Today, 9:18 AM</small>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <span class="activity-dot" aria-hidden="true"></span>
+                    <div>
+                        <p>Booking BK098574 is awaiting approval</p>
+                        <small>Yesterday, 3:42 PM</small>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="overview-panel overview-panel-quotations">
+            <div class="panel-heading">
+                <div>
+                    <h2>Quotations</h2>
+                    <p>Accepted requests converted into customer quotations.</p>
+                </div>
+
+                <div class="panel-tools" aria-label="Quotation table tools">
+                    <button type="button" aria-label="Filter quotations">
+                        <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+                    </button>
+                    <button type="button" aria-label="Print quotations">
+                        <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                    </button>
+                    <button type="button" aria-label="Download quotations">
+                        <span class="material-symbols-outlined" aria-hidden="true">download</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table aligned-action-table">
+                    <colgroup>
+                        <col class="overview-col-id" />
+                        <col class="overview-col-secondary" />
+                        <col class="overview-col-status" />
+                        <col class="overview-col-action" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Quote ID</th>
+                            <th>Job Type</th>
+                            <th>Total Cost</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var quotation in Model.RecentQuotations)
+                        {
+                            <tr>
+                                <td>@quotation.QuoteId</td>
+                                <td>@quotation.JobType</td>
+                                <td>@quotation.TotalCost</td>
+                                <td>
+                                    <button class="table-view-button" type="button">View</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="overview-panel overview-panel-bookings">
+            <div class="panel-heading">
+                <div>
+                    <h2>Bookings</h2>
+                    <p>Active jobs across import, export and storage.</p>
+                </div>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table compact">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Job Type</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var booking in Model.ActiveBookings)
+                        {
+                            <tr>
+                                <td>@booking.BookingId</td>
+                                <td>@booking.JobType</td>
+                                <td>
+                                    <span class="dashboard-status @booking.Status.ToLower().Replace(" ", "-")">
+                                        @booking.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="overview-panel overview-panel-deliveries">
+            <div class="panel-heading">
+                <div>
+                    <h2>Deliveries</h2>
+                    <p>Delivery progress and expected dates.</p>
+                </div>
+            </div>
+
+            <div class="overview-table-wrap">
+                <table class="overview-table compact">
+                    <thead>
+                        <tr>
+                            <th>Delivery ID</th>
+                            <th>Location</th>
+                            <th>Expected Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var delivery in Model.UpcomingDeliveries)
+                        {
+                            <tr>
+                                <td>@delivery.DeliveryId</td>
+                                <td>@delivery.Location</td>
+                                <td>@delivery.ExpectedDate</td>
+                                <td>
+                                    <span class="dashboard-status @delivery.Status.ToLower().Replace(" ", "-")">
+                                        @delivery.Status
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="table-view-button" type="button">View</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</section>

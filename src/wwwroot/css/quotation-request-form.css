@@ -1,0 +1,155 @@
+﻿.new-quotation-request-page h1 {
+    color: #123460;
+}
+
+.quotation-request-form {
+    max-width: 1080px;
+}
+
+.request-form-panel {
+    overflow: hidden;
+    border: 1px solid #d8d8d8;
+    border-radius: 14px;
+    background: #f4f4f4;
+    box-shadow: 0 12px 26px rgba(18, 52, 96, .06);
+}
+
+.request-form-section-title {
+    padding: 10px 16px;
+    background: #d7d7d7;
+    border-bottom: 1px solid #c9c9c9;
+}
+
+    .request-form-section-title h2 {
+        margin: 0;
+        color: #101010;
+        font-size: 14px;
+        font-weight: 900;
+    }
+
+.request-form-grid {
+    display: grid;
+    gap: 0;
+}
+
+.request-form-grid-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.request-form-two-column {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.request-form-stack {
+    display: grid;
+    gap: 14px;
+    padding: 14px;
+}
+
+.request-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px;
+}
+
+    .request-form-field label,
+    .request-checkbox-group p {
+        margin: 0;
+        color: #101010;
+        font-size: 13px;
+        font-weight: 900;
+    }
+
+    .request-form-field input,
+    .request-form-field textarea {
+        width: 100%;
+        min-height: 38px;
+        border: 1px solid #d8dee8;
+        border-radius: 8px;
+        background: #ffffff;
+        color: #123460;
+        font: inherit;
+        font-size: 14px;
+        padding: 9px 11px;
+    }
+
+    .request-form-field textarea {
+        min-height: 78px;
+        resize: vertical;
+    }
+
+        .request-form-field input[readonly],
+        .request-form-field textarea[readonly],
+        .request-form-field input:disabled,
+        .request-form-field textarea:disabled {
+            background: #f7f7f7;
+            color: #697386;
+            cursor: not-allowed;
+        }
+
+        .request-form-field input:focus,
+        .request-form-field textarea:focus {
+            border-color: #f9a533;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(249, 165, 51, .18);
+        }
+
+.request-checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 12px;
+    border-top: 1px solid #d7d7d7;
+}
+
+    .request-checkbox-group p {
+        width: 100%;
+    }
+
+    .request-checkbox-group label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #343741;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .request-checkbox-group input {
+        accent-color: #f9a533;
+    }
+
+.quotation-request-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.staff-review-page .dashboard-status {
+    margin-top: 6px;
+}
+
+.review-decision-panel {
+    margin-top: 14px;
+}
+
+.review-decision-panel textarea {
+    min-height: 112px;
+}
+
+.quotation-request-message {
+    max-width: 1080px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 980px) {
+    .request-form-grid-four,
+    .request-form-two-column {
+        grid-template-columns: 1fr;
+    }
+}

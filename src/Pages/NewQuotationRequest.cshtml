@@ -1,0 +1,173 @@
+﻿@page
+@model InterportCargo.Pages.NewQuotationRequestModel
+@{
+    ViewData["Title"] = "New Quotation Request";
+    var disabled = Model.IsViewOnly ? "disabled" : null;
+    var pageTitle = Model.IsViewOnly ? "Quotation Request Details" :
+                    Model.IsEditMode ? "Edit Quotation Request" :
+                    "New Quotation Request";
+}
+
+<section class="dashboard-page new-quotation-request-page">
+    <header class="overview-header quotation-request-form-header">
+        <div>
+            <p class="section-label">Quotation request</p>
+            <h1>@pageTitle</h1>
+            <p>
+                Submit freight details using your saved customer profile.
+            </p>
+        </div>
+    </header>
+
+    <form method="post" class="quotation-request-form">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Mode" />
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        @if (Model.IsViewOnly
+            && Model.Input.Status == InterportCargo.BusinessLogic.Entities.QuotationRequestStatus.Rejected
+            && !string.IsNullOrWhiteSpace(Model.Input.RejectionMessage))
+        {
+            <section class="customer-message-card quotation-request-message">
+                <div>
+                    <strong>This quotation request was rejected</strong>
+                    <p>@Model.Input.RejectionMessage</p>
+                </div>
+            </section>
+        }
+
+        <section class="request-form-panel">
+            <div class="request-form-section-title">
+                <h2>Customer Details</h2>
+            </div>
+
+            <div class="request-form-grid request-form-grid-four">
+                <div class="request-form-field">
+                    <label asp-for="Input.CustomerName">Name</label>
+                    <input asp-for="Input.CustomerName" readonly />
+                </div>
+
+                <div class="request-form-field">
+                    <label asp-for="Input.CompanyName">Company</label>
+                    <input asp-for="Input.CompanyName" readonly />
+                </div>
+
+                <div class="request-form-field">
+                    <label asp-for="Input.CustomerEmail">Email</label>
+                    <input asp-for="Input.CustomerEmail" readonly />
+                </div>
+
+                <div class="request-form-field">
+                    <label asp-for="Input.PhoneNumber">Phone Number</label>
+                    <input asp-for="Input.PhoneNumber" readonly />
+                </div>
+            </div>
+        </section>
+
+        <div class="request-form-two-column">
+            <section class="request-form-panel">
+                <div class="request-form-section-title">
+                    <h2>Logistics Details</h2>
+                </div>
+
+                <div class="request-form-stack">
+                    <div class="request-form-field">
+                        <label asp-for="Input.SourceLocation">Source Location</label>
+                        <input asp-for="Input.SourceLocation" disabled="@disabled" placeholder="Enter source location" />
+                        <span asp-validation-for="Input.SourceLocation" class="text-danger"></span>
+                    </div>
+
+                    <div class="request-form-field">
+                        <label asp-for="Input.DestinationLocation">Destination Location</label>
+                        <input asp-for="Input.DestinationLocation" disabled="@disabled" placeholder="Enter destination location" />
+                        <span asp-validation-for="Input.DestinationLocation" class="text-danger"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="request-form-panel">
+                <div class="request-form-section-title">
+                    <h2>Cargo Details</h2>
+                </div>
+
+                <div class="request-form-stack">
+                    <div class="request-form-field">
+                        <label asp-for="Input.NumberOfContainers">Number of containers</label>
+                        <input asp-for="Input.NumberOfContainers" type="number" min="1" disabled="@disabled" />
+                        <span asp-validation-for="Input.NumberOfContainers" class="text-danger"></span>
+                    </div>
+
+                    <div class="request-form-field">
+                        <label asp-for="Input.PackageNature">Nature of package</label>
+                        <input asp-for="Input.PackageNature" disabled="@disabled" placeholder="Describe the type of cargo" />
+                        <span asp-validation-for="Input.PackageNature" class="text-danger"></span>
+                    </div>
+
+                    <div class="request-checkbox-group">
+                        <p>Nature of job</p>
+
+                        <label>
+                            <input asp-for="Input.IsImport" disabled="@disabled" />
+                            Import
+                        </label>
+
+                        <label>
+                            <input asp-for="Input.IsExport" disabled="@disabled" />
+                            Export
+                        </label>
+
+                        <label>
+                            <input asp-for="Input.RequiresPacking" disabled="@disabled" />
+                            Storage / Packing
+                        </label>
+
+                        <label>
+                            <input asp-for="Input.RequiresUnpacking" disabled="@disabled" />
+                            Delivery / Unpacking
+                        </label>
+                    </div>
+
+                    <div class="request-checkbox-group">
+                        <p>Additional requirements</p>
+
+                        <label>
+                            <input asp-for="Input.RequiresQuarantine" disabled="@disabled" />
+                            Quarantine required
+                        </label>
+
+                        <label>
+                            <input asp-for="Input.RequiresFumigation" disabled="@disabled" />
+                            Fumigation required
+                        </label>
+                    </div>
+
+                    <div class="request-form-field">
+                        <label asp-for="Input.SpecialRequirements">Special Requirements</label>
+                        <textarea asp-for="Input.SpecialRequirements"
+                                  disabled="@disabled"
+                                  placeholder="Enter special requirement, e.g. fragile goods"></textarea>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="quotation-request-actions">
+            <a class="btn-secondary" asp-page="/QuotationRequests">Cancel</a>
+
+            @if (!Model.IsViewOnly)
+            {
+                <button class="btn-secondary" type="submit" asp-page-handler="SaveDraft">
+                    Save Draft
+                </button>
+
+                <button class="btn-primary" type="submit" asp-page-handler="Submit">
+                    Create Quotation Request
+                </button>
+            }
+        </div>
+    </form>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

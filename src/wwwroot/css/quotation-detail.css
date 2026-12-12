@@ -1,0 +1,305 @@
+.quotation-detail-page {
+    padding-bottom: 48px;
+}
+
+.quotation-detail-banner {
+    background: #ecfdf3;
+    color: #1f7a3e;
+    border: 1px solid #aee0bb;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.quotation-detail-header {
+    margin-bottom: 18px;
+}
+
+    .quotation-detail-header h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #f9a533;
+    }
+
+.quotation-number {
+    margin: 4px 0 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.quotation-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.job-details-card,
+.charges-card {
+    background: #ebebeb;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 12px 26px rgba(18, 52, 96, .06);
+}
+
+.job-details-card h2,
+.charges-card h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.job-details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: #123460;
+}
+
+    .job-details-list li strong {
+        color: #101010;
+        font-weight: 700;
+        margin-right: 4px;
+    }
+
+.booking-note {
+    margin: 22px 0 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.job-details-footer {
+    margin-top: 18px;
+}
+
+.job-details-back {
+    color: #123460;
+    font-size: 12px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+    .job-details-back:hover {
+        text-decoration: underline;
+    }
+
+.charges-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: #101010;
+}
+
+    .charges-table thead th {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 0 12px 12px;
+        color: #101010;
+        border-bottom: 1px solid #c0c0c0;
+        border-right: 1px solid #c0c0c0;
+    }
+
+        .charges-table thead th:last-child {
+            border-right: 0;
+        }
+
+    .charges-table th.numeric,
+    .charges-table td.numeric {
+        text-align: right;
+    }
+
+    .charges-table tbody td {
+        padding: 10px 12px;
+        border-right: 1px solid #c0c0c0;
+    }
+
+        .charges-table tbody td:last-child {
+            border-right: 0;
+        }
+
+    .charges-table tbody tr:not(:last-child):not(.container-detail-row) td {
+        border-bottom: 1px solid #d6d6d6;
+    }
+
+    .charges-table tbody tr.container-detail-row td {
+        border-right: 0;
+    }
+
+.container-charges-row {
+    cursor: pointer;
+}
+
+    .container-charges-row td {
+        font-weight: 700;
+    }
+
+    .container-charges-row em {
+        font-style: normal;
+        color: #5a6478;
+        font-weight: 500;
+        font-size: 12px;
+        margin-left: 4px;
+    }
+
+    .container-charges-row:hover td {
+        background: #e2e2e2;
+    }
+
+    .container-charges-row:focus-visible {
+        outline: 2px solid #f9a533;
+        outline-offset: -2px;
+    }
+
+.container-charges-chevron {
+    display: inline-block;
+    margin-right: 8px;
+    color: #697386;
+    font-size: 11px;
+    transition: transform .15s ease;
+}
+
+.container-charges-row.is-open .container-charges-chevron {
+    transform: rotate(90deg);
+}
+
+.container-mix-detail {
+    margin-top: 2px;
+    margin-left: 19px;
+    color: #5a6478;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.container-detail-row td {
+    padding: 12px 14px 14px;
+    background: #f5f5f5;
+    border-top: 0;
+}
+
+.container-charges-group + .container-charges-group {
+    margin-top: 12px;
+}
+
+.container-charges-group h4 {
+    margin: 4px 0 6px;
+    font-size: 12px;
+    color: #5a6478;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.container-charges-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    color: #101010;
+}
+
+    .container-charges-table thead th {
+        text-align: left;
+        background: #ececec;
+        padding: 6px 8px;
+        font-weight: 700;
+    }
+
+    .container-charges-table th.numeric,
+    .container-charges-table td.numeric {
+        text-align: right;
+    }
+
+    .container-charges-table td {
+        padding: 6px 8px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+.container-charges-group-total td {
+    font-weight: 700;
+    border-bottom: 0;
+}
+
+.container-charges-summary {
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid #d6d6d6;
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: #101010;
+}
+
+    .container-charges-summary > div {
+        display: flex;
+        justify-content: space-between;
+    }
+
+.charges-subtotal {
+    margin: 18px 0 0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.charges-block {
+    margin-top: 22px;
+}
+
+.charges-block-title {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.charges-block-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 0;
+    font-size: 13px;
+    color: #101010;
+}
+
+    .charges-block-row span.numeric {
+        text-align: right;
+    }
+
+.charges-block-running {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid #c0c0c0;
+    display: flex;
+    justify-content: flex-end;
+    font-size: 13px;
+    font-weight: 800;
+    color: #101010;
+}
+
+.discount-amount {
+    color: #c0392b;
+}
+
+.charges-total {
+    margin-top: 22px;
+    text-align: right;
+    font-size: 24px;
+    font-weight: 900;
+    color: #101010;
+}
+
+@media (max-width: 980px) {
+    .quotation-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

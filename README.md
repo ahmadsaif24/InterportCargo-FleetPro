@@ -2,11 +2,14 @@
 
 **Interport Cargo · Queensland University of Technology · Industry capstone**
 
-[Launch the interactive demo](https://interportcargo-fleetpro.netlify.app/) · [Explore the code](#code-guide) · [My contribution](#my-contribution)
+[Launch the interactive demo](https://interportcargo-fleetpro.netlify.app/) · [Explore the C# code](#code-guide) · [Run locally](src/README.md) · [My contribution](#my-contribution)
 
 FleetPro connects two sides of a freight quotation. A customer describes a shipment and requests a price. Staff review the requirements, prepare a quotation and send it back for the customer to accept or reject.
 
-The original application was developed collaboratively for Interport Cargo. The original Razor Pages project and backend remain private. This case study describes the architecture and my work on the customer journey. The public demo adapts the original customer and staff layouts, INTERPORT branding and dashboard styles for a browser walkthrough with fictional data.
+The original application was developed collaboratively for Interport Cargo. The [sanitised .NET 8 solution](src/) includes Razor Pages, business rules, SQL Server migrations and tests. The team’s original repository and commit history remain private. This case study describes the architecture and my work on the customer journey. The public demo adapts the original customer and staff layouts, INTERPORT branding and dashboard styles for a browser walkthrough.
+
+> [!NOTE]
+> The data shown is provided for demo purposes only and does not come from a production database.
 
 ![Customer dashboard showing sample freight requests at different stages](docs/dashboard.png)
 
@@ -16,7 +19,7 @@ A request describes the work a customer needs. A quotation describes the price s
 
 ### Try a complete handover
 
-1. On the **Customer** dashboard, choose **View requests → New Quotation Request**. Enter a fictional route, container count and cargo type. Choose **Create Quotation Request** or save a draft to resume later.
+1. On the **Customer** dashboard, choose **View requests → New Quotation Request**. Enter a route, container count and cargo type. Choose **Create Quotation Request** or save a draft to resume later.
 2. Switch to **Staff**. In **Pending Validation**, review the request and accept it to prepare a quotation. Rejecting a request with a message lets the customer revise it.
 3. Check the container counts. Enter a sample freight rate, add any extra charges or discounts and check the total in AUD. Choose **Save Draft** or **Send Quotation**.
 4. Return to **Customer → Quotations** to review the price. Accept it to create a sample booking or reject it with a message. **Reset demo** restores the initial data.
@@ -27,9 +30,20 @@ A request describes the work a customer needs. A quotation describes the price s
 
 | Staff prepares a price | Customer reviews the offer |
 | --- | --- |
-| [![Staff quotation form with a fictional shipment](docs/prepare.png)](docs/prepare.png) | [![Customer quote with accept and reject actions](docs/review.png)](docs/review.png) |
+| [![Staff quotation form with shipment details](docs/prepare.png)](docs/prepare.png) | [![Customer quote with accept and reject actions](docs/review.png)](docs/review.png) |
 
 ## Code guide
+
+### Follow a customer request through the .NET application
+
+1. Start with [customer login](src/Pages/CustomerLogin.cshtml.cs) and the [request form](src/Pages/NewQuotationRequest.cshtml). The [page handler](src/Pages/NewQuotationRequest.cshtml.cs) loads the signed-in customer's details and saves a draft or submission.
+2. Follow the request through the [EF Core repository](src/DataAccess/Repositories/EFQuotationRequestRepository.cs) to the [database context](src/DataAccess/Data/InterportCargoDbContext.cs) and [migrations](src/DataAccess/Migrations/).
+3. See how staff [prepare a quotation](src/Pages/PrepareQuotation.cshtml.cs) using [discount suggestions](src/BusinessLogic/Services/DiscountSuggestionService.cs) and [quotation totals](src/BusinessLogic/Services/QuotationTotals.cs).
+4. Review the [customer response handler](src/Pages/CustomerQuotationDetail.cshtml.cs) and [request tests](src/InterportCargoTest/NewQuotationRequestTests.cs).
+
+The [startup code](src/Program.cs) wires up the repositories and services. The [original HR client](src/Application/Services/HrApiEmployeeIdentityService.cs) can run against [four demo staff accounts](src/fixtures/api/employees). The [local setup guide](src/README.md) includes database setup, test commands and development sign-in details.
+
+### Explore the Netlify walkthrough
 
 Follow a shipment from a customer request to a confirmed booking. These files run the public walkthrough in the browser.
 
@@ -58,7 +72,7 @@ I use the staff side in this demo to show what happens after a customer submits 
 
 ## Original application architecture
 
-The diagram follows the page handlers, dependency registrations and database access in the private application. It shows logical responsibilities inside one ASP.NET Core application. The browser demo uses a separate implementation.
+The diagram follows the page handlers, dependency registrations and database access in the .NET application. It shows logical responsibilities inside one ASP.NET Core application. The browser demo uses a separate implementation.
 
 ```mermaid
 flowchart TD

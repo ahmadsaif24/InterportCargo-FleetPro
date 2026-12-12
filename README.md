@@ -2,7 +2,7 @@
 
 **Interport Cargo · Queensland University of Technology · Industry capstone**
 
-[Launch the interactive demo](https://interportcargo-fleetpro.netlify.app/) · [Explore the demo source](demo/index.html) · [My contribution](#my-contribution)
+[Launch the interactive demo](https://interportcargo-fleetpro.netlify.app/) · [Explore the code](#code-guide) · [My contribution](#my-contribution)
 
 FleetPro connects two sides of a freight quotation. A customer describes a shipment and requests a price. Staff review the requirements, prepare a quotation and send it back for the customer to accept or reject.
 
@@ -28,6 +28,19 @@ A request describes the work a customer needs. A quotation describes the price s
 | Staff prepares a price | Customer reviews the offer |
 | --- | --- |
 | [![Staff quotation form with a fictional shipment](docs/prepare.png)](docs/prepare.png) | [![Customer quote with accept and reject actions](docs/review.png)](docs/review.png) |
+
+## Code guide
+
+Follow a shipment from a customer request to a confirmed booking. These files run the public walkthrough in the browser.
+
+| Start here | What to look for |
+| --- | --- |
+| [Request form](demo/requests.js) | How customers save a draft and submit shipment details |
+| [Quotations](demo/quotations.js) | How staff prepare charges and discounts and customers respond to an offer |
+| [Dashboards](demo/dashboards.js) | How the same records appear in customer and staff queues |
+| [Sample records and state](demo/state.js) | How totals, status changes and session storage work |
+| [Navigation](demo/router.js) | How a URL opens the right screen |
+| [Templates](demo/index.html) and [styles](demo/portal.css) | How the portal layout and forms fit together |
 
 ## My contribution
 
@@ -91,7 +104,7 @@ For example, the customer login story went through PR **#5**. The customer quota
 
 ## Public demo implementation
 
-The [demo](demo/index.html) uses browser-ready HTML and CSS adapted from the original interface. JavaScript simulates the server-side page actions. It stores sample records in the current tab's session storage. Role switching is a walkthrough aid. It provides no authentication or access to the original system. Prices are entered manually. The walkthrough excludes real client records, authentication, automatic rate schedules, discount recommendations and private services.
+The [demo](demo/) uses browser-ready HTML and CSS adapted from the original interface. JavaScript simulates the server-side page actions. It stores sample records in the current tab's session storage. Role switching is a walkthrough aid. It provides no authentication or access to the original system. Prices are entered manually. The walkthrough excludes real client records, authentication, automatic rate schedules, discount recommendations and private services.
 
 To run the demo with Python 3, open a terminal in the repository root and run:
 

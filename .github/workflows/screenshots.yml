@@ -22,8 +22,11 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8123/ >/dev/null
-          for view in dashboard prepare review; do
-            google-chrome --headless --disable-gpu --disable-dev-shm-usage --user-data-dir="$RUNNER_TEMP/$view" --hide-scrollbars --window-size=1320,1000 --virtual-time-budget=1000 --screenshot="$PWD/docs/$view.png" "http://127.0.0.1:8123/#$view"
+          for view in dashboard staff prepare review; do
+            size=1320,940
+            if [ "$view" = dashboard ]; then size=1320,1420; fi
+            if [ "$view" = staff ]; then size=1320,640; fi
+            google-chrome --headless --disable-gpu --disable-dev-shm-usage --user-data-dir="$RUNNER_TEMP/$view" --hide-scrollbars --window-size="$size" --virtual-time-budget=1000 --screenshot="$PWD/docs/$view.png" "http://127.0.0.1:8123/#$view"
             test -s "docs/$view.png"
           done
           git config user.name "github-actions[bot]"

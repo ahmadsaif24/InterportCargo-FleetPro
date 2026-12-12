@@ -6,7 +6,7 @@
 
 FleetPro connects two sides of a freight quotation. A customer describes a shipment and requests a price. Staff review the requirements, prepare a quotation and send it back for the customer to accept or reject.
 
-The original application was developed collaboratively for Interport Cargo. Its source remains private. This case study describes the architecture and my work on the customer journey. The public demo is an independent implementation with fictional records and prices.
+The original application was developed collaboratively for Interport Cargo. The original Razor Pages project and backend remain private. This case study describes the architecture and my work on the customer journey. The public demo adapts the original customer and staff layouts, INTERPORT branding and dashboard styles for a browser walkthrough with fictional data.
 
 ![Customer dashboard showing sample freight requests at different stages](docs/dashboard.png)
 
@@ -16,10 +16,14 @@ A request describes the work a customer needs. A quotation describes the price s
 
 ### Try a complete handover
 
-1. Choose **Customer → New request**. Enter fictional pickup and delivery locations, cargo, container count and service. Save a draft, reopen it and submit.
-2. Switch to **Staff**. Find the same reference, choose **Prepare quote**, enter a sample total in AUD and save it as a draft. The customer still sees a pending request.
-3. Reopen the staff draft and choose **Send quote**. Switch to **Customer**, review the amount and accept or reject it.
-4. Select **Reset demo** to restore the four sample requests.
+1. On the **Customer** dashboard, choose **View requests → New Quotation Request**. Enter a fictional route, container count and cargo type. Choose **Create Quotation Request** or save a draft to resume later.
+2. Switch to **Staff**. In **Pending Validation**, review the request and accept it to prepare a quotation. Rejecting a request with a message lets the customer revise it.
+3. Check the container counts. Enter a sample freight rate, add any extra charges or discounts and check the total in AUD. Choose **Save Draft** or **Send Quotation**.
+4. Return to **Customer → Quotations** to review the price. Accept it to create a sample booking or reject it with a message. **Reset demo** restores the initial data.
+
+[Open the staff dashboard](https://interportcargo-fleetpro.netlify.app/#staff)
+
+![Staff quotation request dashboard with pending, rejected and accepted tabs](docs/staff.png)
 
 | Staff prepares a price | Customer reviews the offer |
 | --- | --- |
@@ -87,7 +91,7 @@ For example, the customer login story went through PR **#5**. The customer quota
 
 ## Public demo implementation
 
-The [demo](demo/index.html) uses HTML, CSS and JavaScript. It stores sample records in the current tab's session storage. Role switching is a walkthrough aid. It provides no authentication or access to the original system. Prices are entered manually. No client data, proprietary pricing rules or private services are involved.
+The [demo](demo/index.html) uses browser-ready HTML and CSS adapted from the original interface. JavaScript simulates the server-side page actions. It stores sample records in the current tab's session storage. Role switching is a walkthrough aid. It provides no authentication or access to the original system. Prices are entered manually. The walkthrough excludes real client records, authentication, automatic rate schedules, discount recommendations and private services.
 
 To run the demo with Python 3, open a terminal in the repository root and run:
 

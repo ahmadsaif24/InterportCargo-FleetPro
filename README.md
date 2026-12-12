@@ -1,12 +1,12 @@
 # FleetPro | Freight quotation management
 
-**Interport Cargo · Queensland University of Technology · Industry capstone**
+**[Interport Cargo Services](https://www.interportcargo.com.au/) · Queensland University of Technology · Industry capstone**
 
 [Launch the interactive demo](https://interportcargo-fleetpro.netlify.app/) · [Explore the C# code](#code-guide) · [Run locally](src/README.md) · [My contribution](#my-contribution)
 
 FleetPro connects two sides of a freight quotation. A customer describes a shipment and requests a price. Staff review the requirements, prepare a quotation and send it back for the customer to accept or reject.
 
-The original application was developed collaboratively for Interport Cargo. The [sanitised .NET 8 solution](src/) includes Razor Pages, business rules, SQL Server migrations and tests. The team’s original repository and commit history remain private. This case study describes the architecture and my work on the customer journey. The public demo adapts the original customer and staff layouts, INTERPORT branding and dashboard styles for a browser walkthrough.
+The original application was developed collaboratively for [Interport Cargo Services](https://www.interportcargo.com.au/). The [sanitised .NET 8 solution](src/) includes Razor Pages, business rules, SQL Server migrations and tests. The team’s original repository and commit history remain private. This case study describes the architecture and my work on the customer journey. The public demo adapts the original customer and staff layouts, INTERPORT branding and dashboard styles for a browser walkthrough.
 
 > [!NOTE]
 > The data shown is provided for demo purposes only and does not come from a production database.
@@ -18,6 +18,11 @@ The original application was developed collaboratively for Interport Cargo. The 
 A request describes the work a customer needs. A quotation describes the price staff are ready to offer. Those records move at different speeds. A customer may still be editing the shipment, and staff may need to revise a price before anyone sees it. FleetPro separates the two records so each side can see when it needs to act.
 
 ### Try a complete handover
+
+[Open FleetPro](https://interportcargo-fleetpro.netlify.app/) to save a freight request, edit the shipment details and submit it for staff review.
+
+![Save, edit and submit a freight quotation request](https://raw.githubusercontent.com/ahmadsaif24/ahmadsaif24.github.io/main/previews/fleetpro.gif)
+
 
 1. On the **Customer** dashboard, choose **View requests → New Quotation Request**. Enter a route, container count and cargo type. Choose **Create Quotation Request** or save a draft to resume later.
 2. Switch to **Staff**. In **Pending Validation**, review the request and accept it to prepare a quotation. Rejecting a request with a message lets the customer revise it.
@@ -130,4 +135,4 @@ Open [localhost:8080](http://localhost:8080/). No database, credentials or packa
 
 ## Team acknowledgements
 
-The QUT capstone team included [@ahmadsaif24](https://github.com/ahmadsaif24), [@sin0207](https://github.com/sin0207) and [@NabilFaris20](https://github.com/NabilFaris20). Thank you to Interport Cargo for the industry project and to the QUT teaching team for their guidance.
+The QUT capstone team included [@ahmadsaif24](https://github.com/ahmadsaif24), [@sin0207](https://github.com/sin0207) and [@NabilFaris20](https://github.com/NabilFaris20). Thank you to [Interport Cargo Services](https://www.interportcargo.com.au/) for the industry project and to the QUT teaching team for their guidance.
